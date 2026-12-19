@@ -151,14 +151,14 @@ test.describe('홈 장르별 가로 줄', () => {
       .locator('img')
       .first()
       .boundingBox()
-    expect(Math.round(image?.width ?? 0)).toBe(176)
+    // #32 정6: 카드 166px
+    expect(Math.round(image?.width ?? 0)).toBe(166)
 
-    // "드라마"(8편)의 7번째 카드가 상자 오른쪽 끝(x 1340)에서 잘림
-    const drama = await dramaRow(page).boundingBox()
-    const right = (drama?.x ?? 0) + (drama?.width ?? 0)
-    const seventh = await dramaRow(page).getByRole('listitem').nth(6).boundingBox()
-    expect(seventh?.x ?? 0).toBeLessThan(right)
-    expect((seventh?.x ?? 0) + (seventh?.width ?? 0)).toBeGreaterThan(right)
+    // #32 정7: 목록은 화면 오른쪽 끝(1440)까지 이어져 "드라마"(8편)의 8번째 카드가 화면 끝에서 잘림
+    const right = 1440
+    const eighth = await dramaRow(page).getByRole('listitem').nth(7).boundingBox()
+    expect(eighth?.x ?? 0).toBeLessThan(right)
+    expect((eighth?.x ?? 0) + (eighth?.width ?? 0)).toBeGreaterThan(right)
   })
 
   test('넘치는 줄에 마우스를 올리면 다음 화살표가 보이고, 넘치지 않는 줄은 보이지 않는다(AC1 ⑩)', async ({

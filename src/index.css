@@ -49,6 +49,8 @@
   --font-size-md: 1rem;
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
+  /* 홈 줄 제목·배너 화살표 아이콘: 레퍼런스 --ref-font-size-6 24px(#32 정9) */
+  --font-size-2xl: 1.5rem;
   /* 무대 제목은 360px에서 32px, 1440px에서 64px까지 폭에 맞춰 커짐 */
   --font-size-display: clamp(2rem, 1.33rem + 2.96vw, 4rem);
   --font-weight-regular: 400;
@@ -351,8 +353,34 @@ a {
 }
 
 @media (min-width: 64rem) {
+  /* 레퍼런스처럼 장면 사이 20px(#32 정1) */
+  .hero-track {
+    gap: var(--space-5);
+  }
+
+  /* 장면·이웃 장면 모서리 12px. 그림과 초점 외곽선이 모서리를 따르게 자름(#32 정2) */
+  .hero-viewport,
+  .hero-peek {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+
   .hero-peek {
     display: block;
+    position: relative;
+  }
+
+  /* 이웃 장면 덮개: 그 위 화살표 아이콘 대비(3:1, WCAG 1.4.11)를 지키고 가운데 장면에 시선을 모음(#32 정3) */
+  .hero-peek::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-bg) 60%, transparent);
+  }
+
+  /* 장면 전체를 덮는 링크 영역·초점 외곽선도 같은 모서리로 */
+  .hero-link::after {
+    border-radius: var(--radius-md);
   }
 }
 
@@ -428,6 +456,13 @@ a {
   }
 }
 
+/* 1024px 이상: 글자 칸 아래 끝을 장면 아래에서 48px(레퍼런스 약 47px, #32 정5) */
+@media (min-width: 64rem) {
+  .hero-caption {
+    padding-bottom: var(--space-12);
+  }
+}
+
 .hero-title {
   /* 제목은 두 줄까지 */
   display: -webkit-box;
@@ -456,6 +491,13 @@ a {
   color: var(--color-text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* 768px 이상 소개 20px(레퍼런스 --ref-font-size-4, #32 정5) */
+@media (min-width: 48rem) {
+  .hero-meta {
+    font-size: var(--font-size-xl);
+  }
 }
 
 /* 조작 버튼: 44×44px 이상, 그림 위에서도 보이게 반투명 배경색 면 */
@@ -523,6 +565,35 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+/* 1024px 이상(#32 정3·정4): 레퍼런스처럼 면·테두리 없는 아이콘 버튼. 누르는 자리는 44px 그대로 */
+@media (min-width: 64rem) {
+  .hero-button {
+    border: 0;
+    background: transparent;
+    /* 그림 위에서도 아이콘이 묻히지 않게 배경색 그림자 */
+    text-shadow: 0 0 var(--space-2) var(--color-bg);
+  }
+
+  .hero-arrow {
+    font-size: var(--font-size-2xl);
+  }
+
+  /* 버튼 중심을 이웃 장면이 보이는 폭(100 - 20 = 80px)의 가운데에 */
+  .hero-arrow-prev {
+    left: calc((var(--hero-peek) - var(--space-5) - 2.75rem) / 2);
+  }
+
+  .hero-arrow-next {
+    right: calc((var(--hero-peek) - var(--space-5) - 2.75rem) / 2);
+  }
+
+  /* 쪽 표시·멈춤 묶음: 장면 오른쪽·아래 끝에서 24px */
+  .hero-status {
+    right: calc(var(--hero-peek) + var(--space-6));
+    bottom: var(--space-6);
+  }
+}
+
 /* 홈 밖 화면의 제목·안내: 무대 강조 없이 평평하게(강조는 첫 화면 무대 한 곳) */
 .page-title {
   margin: 0 0 var(--space-4);
@@ -555,14 +626,16 @@ a {
   gap: var(--space-8);
   /* .container(최대 1152px)는 레퍼런스 폭보다 좁아 배너처럼 화면 폭으로 꺼낸 뒤 좌우 같은 안쪽 여백을 줌 */
   width: 100vw;
-  margin: var(--space-8) calc(50% - 50vw) 0;
+  /* 배너 아래 끝에서 첫 줄까지 48px(완료 안내는 화면에서 숨김, #32 정10) */
+  margin: var(--space-12) calc(50% - 50vw) 0;
   padding-inline: var(--row-inset);
 }
 
 @media (min-width: 64rem) {
   .genre-rows {
     --hero-peek: 6.25rem;
-    --card-width: 11rem;
+    /* 166px: 16:9 그림 약 93px로 줄 높이가 레퍼런스 row-1 163px에 맞음(#32 정6·정8) */
+    --card-width: 10.375rem;
     --card-gap: var(--space-4);
   }
 }
@@ -581,7 +654,8 @@ a {
 
 .genre-row-title {
   margin: 0;
-  font-size: var(--font-size-lg);
+  /* 레퍼런스 줄 제목 24px 굵게(#32 정9) */
+  font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
 }
@@ -612,12 +686,14 @@ a {
 /* 화살표를 목록 양옆에 겹치기 위한 틀(정4) */
 .genre-row-body {
   position: relative;
+  /* 1024px 이상: 목록만 줄 상자 오른쪽 밖(화면 끝)까지 이어 8번째 카드가 화면 끝에서 잘림(#32 정7). 그보다 좁으면 --hero-peek이 0 */
+  margin-right: calc(var(--hero-peek) * -1);
 }
 
 /* 화살표: 44×44px, 그림 높이의 세로 가운데. 줄에 마우스·초점이 있을 때만 보임(투명해도 초점·클릭은 됨) */
 .genre-row-arrow {
   position: absolute;
-  top: calc(var(--space-1) + var(--card-width) * 9 / 32);
+  top: calc(var(--card-width) * 9 / 32);
   z-index: 1;
   display: inline-flex;
   align-items: center;
@@ -693,8 +769,8 @@ a {
   display: flex;
   gap: var(--card-gap);
   margin: 0;
-  /* 위아래 안쪽 여백: 초점 외곽선이 잘리지 않게 */
-  padding: var(--space-1) 0;
+  /* 위아래 안쪽 여백 없음: 카드 초점 외곽선은 그림 안쪽에 그려 잘리지 않고, 줄 높이를 레퍼런스 163px에 맞춤(#32 정8) */
+  padding: 0;
   overflow-x: auto;
   list-style: none;
   scroll-snap-type: x proximity;
@@ -716,6 +792,8 @@ a {
   flex-wrap: wrap;
   row-gap: var(--space-4);
   overflow: visible;
+  /* 펼친 격자는 줄 상자 폭(1440에서 1240) 안에 둠(#32 7.3) */
+  margin-right: var(--hero-peek);
 }
 
 /* 카드 링크: 밑줄 없음, 초점 외곽선은 그림 둘레에(정6) */
@@ -735,7 +813,8 @@ a {
   aspect-ratio: 16 / 9;
   /* 목 키 아트(2:3)의 가운데를 잘라 씀 */
   object-fit: cover;
-  border-radius: var(--radius-sm);
+  /* 레퍼런스 카드 모서리 12px(#32 정9) */
+  border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 
@@ -776,7 +855,8 @@ a {
 
 .genre-row-title-placeholder {
   width: 5rem;
-  height: 1.375rem;
+  /* 줄 제목 24px × 줄 높이 1.2 */
+  height: 1.8rem;
   border-radius: var(--radius-sm);
   background: var(--color-surface);
 }
@@ -784,7 +864,7 @@ a {
 .genre-row-list > .genre-card-placeholder {
   flex: 0 0 var(--card-width);
   aspect-ratio: 16 / 9;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 
