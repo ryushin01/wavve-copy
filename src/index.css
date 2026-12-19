@@ -1,3 +1,29 @@
+/* Tailwind CSS: 기본 스타일 초기화(preflight)는 빼고 테마·유틸리티만 불러옴(기존 화면 틀의 모습을 바꾸지 않기 위해) */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Tailwind 테마는 아래 디자인 토큰을 그대로 이어 씀(예: bg-surface → var(--color-surface)). 기본 색 묶음을 지워 토큰 밖의 새 색을 쓰지 못하게 함.
+   inline reference: 유틸리티가 토큰 변수를 바로 쓰고, 같은 이름의 테마 변수를 :root에 다시 내보내지 않음(자기 참조 방지) */
+@theme inline reference {
+  --color-*: initial;
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-stage: var(--color-stage);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-accent: var(--color-accent);
+  --color-on-accent: var(--color-on-accent);
+  --color-link: var(--color-link);
+  --color-border: var(--color-border);
+  --color-focus: var(--color-focus);
+  --color-error: var(--color-error);
+  --font-sans: var(--font-family-base);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-pill: var(--radius-pill);
+}
+
 /* 디자인 토큰(디자인 B안). 값과 쓰는 곳은 docs/DESIGN_SYSTEM.md와 같게 유지합니다. */
 :root {
   /* 색: 어두운 배경 고정(정2), 쓰임새 이름(정3) */

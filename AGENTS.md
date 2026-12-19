@@ -45,7 +45,10 @@ https://www.wavve.com/
 | 설치 | `pnpm install` |
 | 개발 서버 | `pnpm dev` |
 | 검사 | `pnpm run lint` |
+| 타입 검사 | `pnpm run typecheck` |
+| 단위 시험 | `pnpm run test` |
 | 빌드 | `pnpm build` |
+| E2E(로컬, 처음엔 `pnpm exec playwright install chromium`) | `pnpm run e2e` |
 
 ## 공통 규칙
 - 답변·커밋·PR·문서·코드 주석은 한국어로 씁니다.
