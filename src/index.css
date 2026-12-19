@@ -49,7 +49,7 @@
   --font-size-md: 1rem;
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
-  /* 홈 줄 제목·배너 화살표 아이콘: 레퍼런스 --ref-font-size-6 24px(#32 정9) */
+  /* 홈 줄 제목: 레퍼런스 --ref-font-size-6 24px(#32 정9) */
   --font-size-2xl: 1.5rem;
   /* 무대 제목은 360px에서 32px, 1440px에서 64px까지 폭에 맞춰 커짐 */
   --font-size-display: clamp(2rem, 1.33rem + 2.96vw, 4rem);
@@ -365,17 +365,10 @@ a {
     border-radius: var(--radius-md);
   }
 
+  /* 이웃 장면은 덮개 없이 그림 그대로(디자인 QA: 덮개가 어두운 키 아트를 배경색과 같게 만들었음).
+     화살표 대비(3:1)는 아이콘 그림자로 지킴(.hero-chevron) */
   .hero-peek {
     display: block;
-    position: relative;
-  }
-
-  /* 이웃 장면 덮개: 그 위 화살표 아이콘 대비(3:1, WCAG 1.4.11)를 지키고 가운데 장면에 시선을 모음(#32 정3) */
-  .hero-peek::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--color-bg) 60%, transparent);
   }
 
   /* 장면 전체를 덮는 링크 영역·초점 외곽선도 같은 모서리로 */
@@ -398,10 +391,10 @@ a {
   min-width: 0;
 }
 
-/* 장면 바뀜 페이드: 동작 줄이기 설정이 없을 때만(정6) */
+/* 장면 바뀜 페이드: 동작 줄이기 설정이 없을 때만(정6).
+   이웃 장면은 넣지 않음: 장면이 바뀌어도 다시 그려지지 않아 처음 한 번만 돌고, 잘리는 상자에 걸면 전체 페이지 캡처에서 그림이 빠짐 */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-slide,
-  .hero-peek {
+  .hero-slide {
     animation: hero-fade 200ms ease-out;
   }
 }
@@ -460,6 +453,13 @@ a {
 @media (min-width: 64rem) {
   .hero-caption {
     padding-bottom: var(--space-12);
+    /* 아래 끝까지 그림이 비쳐 장면 경계·둥근 모서리가 배경과 구분됨(디자인 QA). 글자 대비는 .hero-caption 글자 그림자로 보탬 */
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--color-bg) 30%, transparent) 70%
+    );
+    text-shadow: 0 1px var(--space-2) var(--color-bg);
   }
 }
 
@@ -574,17 +574,18 @@ a {
     text-shadow: 0 0 var(--space-2) var(--color-bg);
   }
 
-  .hero-arrow {
-    font-size: var(--font-size-2xl);
-  }
-
-  /* 버튼 중심을 이웃 장면이 보이는 폭(100 - 20 = 80px)의 가운데에 */
+  /* 버튼(44px) 중심을 화면 끝에서 22px에(레퍼런스 꺾쇠 중심 x 약 21·1418, 디자인 QA) */
   .hero-arrow-prev {
-    left: calc((var(--hero-peek) - var(--space-5) - 2.75rem) / 2);
+    left: 0;
   }
 
   .hero-arrow-next {
-    right: calc((var(--hero-peek) - var(--space-5) - 2.75rem) / 2);
+    right: 0;
+  }
+
+  /* 덮개 없는 이웃 장면 그림 위에서도 꺾쇠가 묻히지 않게 배경색 그림자 */
+  .hero-chevron {
+    filter: drop-shadow(0 0 var(--space-1) var(--color-bg));
   }
 
   /* 쪽 표시·멈춤 묶음: 장면 오른쪽·아래 끝에서 24px */

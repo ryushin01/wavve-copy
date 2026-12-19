@@ -20,6 +20,29 @@ function useReducedMotion() {
   )
 }
 
+// 화살표 아이콘: 레퍼런스처럼 면 없는 얇은 꺾쇠(16×28). 이름은 버튼의 aria-label이 전함
+function Chevron({ direction }: { direction: 'prev' | 'next' }) {
+  return (
+    <svg
+      className="hero-chevron"
+      viewBox="0 0 16 28"
+      width="16"
+      height="28"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d={direction === 'prev' ? 'M14 2 2 14l12 12' : 'M2 2l12 12L2 26'}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 // 홈 맨 위 추천 영화 슬라이드 배너(WAI-ARIA APG Carousel 패턴, 기획서 6.2)
 export function HeroBanner({ movies }: { movies: Movie[] }) {
   const [index, setIndex] = useState(0)
@@ -117,7 +140,7 @@ export function HeroBanner({ movies }: { movies: Movie[] }) {
             aria-label="이전 작품"
             onClick={() => setIndex((index - 1 + count) % count)}
           >
-            <span aria-hidden="true">‹</span>
+            <Chevron direction="prev" />
           </button>
           <button
             type="button"
@@ -125,7 +148,7 @@ export function HeroBanner({ movies }: { movies: Movie[] }) {
             aria-label="다음 작품"
             onClick={() => setIndex((index + 1) % count)}
           >
-            <span aria-hidden="true">›</span>
+            <Chevron direction="next" />
           </button>
           <div className="hero-status">
             {/* 장면의 aria-label과 같은 값이라 낭독에서 뺌 */}

@@ -90,13 +90,61 @@ test.describe('홈 레퍼런스 맞춤 1440(#32)', () => {
     near(right.x, 1360, 4)
     await expect(peeks.first()).toHaveCSS('border-top-left-radius', '12px')
 
+    // 디자인 QA 되돌림: 이웃 장면 그림이 배경과 구분돼 보이고, 장면 아래 끝이 배경색으로 녹지 않음
+    const bg = { r: 11, g: 12, b: 16 }
+    // 장면 페이드(200ms)가 끝난 뒤 찍어야 색이 흔들리지 않음
+    await page.evaluate("Promise.all(document.getAnimations().map((a) => a.finished))")
+    // 디자인 QA 도구처럼 전체 페이지로 찍음(잘리는 상자의 애니메이션 때문에 그림이 빠지는 문제를 잡기 위해)
+    const shot = await page.screenshot({ fullPage: true })
+    type Color = { r: number; g: number; b: number }
+    // E2E 형식 설정에 DOM이 없어 브라우저 안 코드는 문자열 식으로 넘김(캡처를 캔버스에 그려 평균 색을 냄)
+    const pixel = await page.evaluate<{ leftPeek: Color; rightPeek: Color; sceneBottom: Color }>(`
+      (async () => {
+        const image = new Image()
+        image.src = 'data:image/png;base64,${shot.toString('base64')}'
+        await image.decode()
+        const canvas = document.createElement('canvas')
+        canvas.width = image.width
+        canvas.height = image.height
+        const context = canvas.getContext('2d')
+        context.drawImage(image, 0, 0)
+        const average = (x, y, w, h) => {
+          const d = context.getImageData(x, y, w, h).data
+          const sum = [0, 0, 0]
+          for (let i = 0; i < d.length; i += 4) {
+            sum[0] += d[i]; sum[1] += d[i + 1]; sum[2] += d[i + 2]
+          }
+          const n = d.length / 4
+          return { r: sum[0] / n, g: sum[1] / n, b: sum[2] / n }
+        }
+        return {
+          leftPeek: average(10, 120, 60, 80),
+          rightPeek: average(1370, 120, 60, 80),
+          sceneBottom: average(600, 570, 200, 8),
+        }
+      })()
+    `)
+    // 위 세 상자: 화살표를 피한 양옆 이웃 장면 위쪽, 글자를 피한 장면 아래 끝 바로 위
+    const distance = (c: Color) =>
+      Math.abs(c.r - bg.r) + Math.abs(c.g - bg.g) + Math.abs(c.b - bg.b)
+    expect(distance(pixel.leftPeek)).toBeGreaterThanOrEqual(30)
+    expect(distance(pixel.rightPeek)).toBeGreaterThanOrEqual(30)
+    expect(distance(pixel.sceneBottom)).toBeGreaterThanOrEqual(30)
+
     // ④ 화살표: 이웃 장면 위, 세로 가운데, 면·테두리 없음 ⑦ 44px 이상
     const prevButton = banner(page).getByRole('button', { name: '이전 작품' })
     const nextButton = banner(page).getByRole('button', { name: '다음 작품' })
     const prev = await box(prevButton)
     const next = await box(nextButton)
-    expect(prev.x + prev.width / 2).toBeLessThanOrEqual(40)
-    expect(next.x + next.width / 2).toBeGreaterThanOrEqual(1400)
+    // 디자인 QA 되돌림: 중심 x 약 22·1418(레퍼런스 21·1418)
+    near(prev.x + prev.width / 2, 22, 2)
+    near(next.x + next.width / 2, 1418, 2)
+    // 얇은 꺾쇠 아이콘이 레퍼런스 크기(약 16×28)로 보임
+    for (const button of [prevButton, nextButton]) {
+      const icon = await box(button.locator('svg'))
+      near(icon.width, 16, 2)
+      near(icon.height, 28, 2)
+    }
     for (const [button, arrow] of [
       [prevButton, prev],
       [nextButton, next],
