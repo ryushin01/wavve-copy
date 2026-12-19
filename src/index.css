@@ -183,6 +183,43 @@ a {
   text-decoration: none;
 }
 
+/* 주 메뉴: 로고 오른쪽에 한 줄. 360px에서도 접지 않음(햄버거 메뉴 없음) */
+.site-header .container {
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.site-nav ul {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 메뉴 링크: 높이 44px로 조작 크기 확보, 글자는 본문 색 */
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+/* 지금 화면 메뉴: 색만으로 구분하지 않게 굵게 + 밑줄 */
+.site-nav a[aria-current='page'] {
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
 .site-main {
   flex: 1;
   padding-block: var(--space-8);
@@ -219,6 +256,19 @@ a {
   max-width: 40em;
   color: var(--color-text-muted);
   font-size: var(--font-size-lg);
+}
+
+/* 홈 밖 화면의 제목·안내: 무대 강조 없이 평평하게(강조는 첫 화면 무대 한 곳) */
+.page-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.page-lead {
+  margin: 0;
+  color: var(--color-text-muted);
 }
 
 .site-footer {

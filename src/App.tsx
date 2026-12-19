@@ -1,5 +1,51 @@
-// 기본 화면 틀: 본문 바로가기 → 머리글 → 본문(첫 화면 무대) → 바닥글
+import { useEffect, useRef } from 'react'
+import { HomePage } from './pages/home/HomePage'
+import { MoviePage } from './pages/movie/MoviePage'
+import { NotFoundPage } from './pages/not-found/NotFoundPage'
+import { SearchPage } from './pages/search/SearchPage'
+import { WatchPage } from './pages/watch/WatchPage'
+import { WishlistPage } from './pages/wishlist/WishlistPage'
+import { Link, usePathname } from './shared/router'
+import { matchRoute, type Route } from './app/routes'
+
+// 주 메뉴. current는 aria-current를 붙일 화면(상세·재생은 어느 메뉴에도 붙이지 않음)
+const MENU = [
+  { to: '/', label: '홈', current: 'home' },
+  { to: '/search', label: '검색', current: 'search' },
+  { to: '/wishlist', label: '찜', current: 'wishlist' },
+] as const
+
+function renderPage(route: Route) {
+  switch (route.name) {
+    case 'home':
+      return <HomePage />
+    case 'search':
+      return <SearchPage />
+    case 'wishlist':
+      return <WishlistPage />
+    case 'movie':
+      return <MoviePage id={route.id} />
+    case 'watch':
+      return <WatchPage id={route.id} />
+    case 'not-found':
+      return <NotFoundPage kind="page" />
+  }
+}
+
+// 화면 틀: 본문 바로가기 → 머리글(로고·주 메뉴) → 본문(주소별 화면) → 바닥글
 function App() {
+  const pathname = usePathname()
+  const route = matchRoute(pathname)
+  const mainRef = useRef<HTMLElement>(null)
+  const shownPath = useRef(pathname)
+
+  // 화면이 바뀌면 본문으로 초점을 옮겨 낭독기 사용자가 전환을 알게 함. 첫 화면 열기 때는 옮기지 않음(기획서 정9)
+  useEffect(() => {
+    if (shownPath.current === pathname) return
+    shownPath.current = pathname
+    mainRef.current?.focus()
+  }, [pathname])
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -7,24 +53,28 @@ function App() {
       </a>
       <header className="site-header">
         <div className="container">
-          {/* 배포 경로(/wavve-copy/)를 포함한 홈 주소. 메뉴 링크는 라우팅이 생기는 다음 스토리에서 더함(정4) */}
-          <a className="site-name" href={import.meta.env.BASE_URL}>
+          <Link className="site-name" to="/">
             wavve-copy
-          </a>
+          </Link>
+          <nav className="site-nav" aria-label="주 메뉴">
+            <ul>
+              {MENU.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    aria-current={route.name === item.current ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </header>
-      {/* tabIndex -1: 바로가기 링크로 이동했을 때 본문이 초점을 받게 함 */}
-      <main id="main" tabIndex={-1} className="site-main">
-        <div className="container">
-          <section className="stage" aria-labelledby="stage-title">
-            <h1 id="stage-title" className="stage-title">
-              영화 전문 OTT
-            </h1>
-            <p className="stage-lead">
-              배너·영화 목록·검색·재생 화면을 준비하고 있습니다.
-            </p>
-          </section>
-        </div>
+      {/* tabIndex -1: 바로가기 링크·화면 전환 때 본문이 초점을 받게 함 */}
+      <main id="main" ref={mainRef} tabIndex={-1} className="site-main">
+        <div className="container">{renderPage(route)}</div>
       </main>
       <footer className="site-footer">
         <div className="container">

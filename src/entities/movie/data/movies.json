@@ -1,0 +1,346 @@
+[
+  {
+    "id": "night-harbor",
+    "title": "밤의 항구",
+    "synopsis": "문 닫힌 항구 창고에서 사라진 화물을 쫓던 세관 직원이 오래된 가족의 비밀과 마주합니다.",
+    "genres": [
+      "드라마",
+      "스릴러"
+    ],
+    "year": 2024,
+    "rating": "15",
+    "runtime": 118,
+    "posterUrl": "mock/posters/drama.svg",
+    "bannerUrl": "mock/banners/drama.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": true
+  },
+  {
+    "id": "last-signal",
+    "title": "마지막 신호",
+    "synopsis": "교신이 끊긴 탐사선에서 단 한 번 돌아온 신호를 풀기 위해 관제팀이 마지막 밤을 보냅니다.",
+    "genres": [
+      "SF",
+      "스릴러"
+    ],
+    "year": 2025,
+    "rating": "12",
+    "runtime": 124,
+    "posterUrl": "mock/posters/sf.svg",
+    "bannerUrl": "mock/banners/sf.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": true
+  },
+  {
+    "id": "paper-crown",
+    "title": "종이 왕관",
+    "synopsis": "동네 연극제 주인공을 맡게 된 할아버지와 손녀가 서툰 연습 끝에 무대에 오릅니다.",
+    "genres": [
+      "코미디",
+      "드라마"
+    ],
+    "year": 2023,
+    "rating": "all",
+    "runtime": 102,
+    "posterUrl": "mock/posters/comedy.svg",
+    "bannerUrl": "mock/banners/comedy.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "red-line-run",
+    "title": "붉은 선의 질주",
+    "synopsis": "지하철 노선을 따라 도시를 가로지르는 추격전 속에서 퇴역 경주 선수가 동료를 구합니다.",
+    "genres": [
+      "액션"
+    ],
+    "year": 2024,
+    "rating": "15",
+    "runtime": 109,
+    "posterUrl": "mock/posters/action.svg",
+    "bannerUrl": "mock/banners/action.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": true
+  },
+  {
+    "id": "winter-orchard",
+    "title": "겨울 과수원",
+    "synopsis": "눈 덮인 사과 농장을 물려받은 두 사람이 한 계절 동안 서로의 상처를 알아 갑니다.",
+    "genres": [
+      "드라마",
+      "로맨스"
+    ],
+    "year": 2022,
+    "rating": "12",
+    "runtime": 115,
+    "posterUrl": "mock/posters/drama.svg",
+    "bannerUrl": "mock/banners/drama.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "small-giants",
+    "title": "작은 거인들",
+    "synopsis": "골목 화단에 사는 곤충들이 비 오는 날 무너진 집을 다시 짓기 위해 힘을 모읍니다.",
+    "genres": [
+      "애니메이션",
+      "코미디"
+    ],
+    "year": 2025,
+    "rating": "all",
+    "runtime": 94,
+    "posterUrl": "mock/posters/animation.svg",
+    "bannerUrl": "mock/banners/animation.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": true
+  },
+  {
+    "id": "echo-station",
+    "title": "메아리 정거장",
+    "synopsis": "궤도 정거장의 유일한 정비사가 십 년 전의 자신이 남긴 녹음을 듣기 시작합니다.",
+    "genres": [
+      "SF",
+      "드라마"
+    ],
+    "year": 2021,
+    "rating": "12",
+    "runtime": 131,
+    "posterUrl": "mock/posters/sf.svg",
+    "bannerUrl": "mock/banners/sf.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "rooftop-letters",
+    "title": "옥상 편지",
+    "synopsis": "같은 건물 옥상에 편지를 두고 가는 두 이웃이 서로의 얼굴을 모른 채 가까워집니다.",
+    "genres": [
+      "로맨스"
+    ],
+    "year": 2023,
+    "rating": "12",
+    "runtime": 107,
+    "posterUrl": "mock/posters/romance.svg",
+    "bannerUrl": "mock/banners/romance.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "iron-monsoon",
+    "title": "강철 장마",
+    "synopsis": "장마철 항만을 장악한 밀수 조직에 맞서 해경 특수팀이 마지막 작전에 나섭니다.",
+    "genres": [
+      "액션",
+      "스릴러"
+    ],
+    "year": 2022,
+    "rating": "19",
+    "runtime": 121,
+    "posterUrl": "mock/posters/action.svg",
+    "bannerUrl": "mock/banners/action.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "lost-umbrella",
+    "title": "잃어버린 우산",
+    "synopsis": "분실물 센터 직원이 주인을 찾지 못한 우산 하나 때문에 하루 종일 도시를 헤맵니다.",
+    "genres": [
+      "코미디"
+    ],
+    "year": 2021,
+    "rating": "all",
+    "runtime": 98,
+    "posterUrl": "mock/posters/comedy.svg",
+    "bannerUrl": "mock/banners/comedy.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "glass-tide",
+    "title": "유리 물결",
+    "synopsis": "해안 마을의 유리 공방에서 일어난 화재를 조사하던 기자가 뜻밖의 목격자를 만납니다.",
+    "genres": [
+      "스릴러"
+    ],
+    "year": 2025,
+    "rating": "15",
+    "runtime": 112,
+    "posterUrl": "mock/posters/thriller.svg",
+    "bannerUrl": "mock/banners/thriller.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "moon-bakery",
+    "title": "달빛 빵집",
+    "synopsis": "밤에만 문을 여는 빵집에서 꿈을 굽는 견습생 고양이의 첫 손님 이야기입니다.",
+    "genres": [
+      "애니메이션"
+    ],
+    "year": 2020,
+    "rating": "all",
+    "runtime": 88,
+    "posterUrl": "mock/posters/animation.svg",
+    "bannerUrl": "mock/banners/animation.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "orbit-nine",
+    "title": "궤도 아홉",
+    "synopsis": "아홉 번째 위성 기지를 지키는 경비대가 정체를 알 수 없는 침입 신호에 맞섭니다.",
+    "genres": [
+      "SF",
+      "액션"
+    ],
+    "year": 2026,
+    "rating": "12",
+    "runtime": 127,
+    "posterUrl": "mock/posters/sf.svg",
+    "bannerUrl": "mock/banners/sf.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "second-spring",
+    "title": "두 번째 봄",
+    "synopsis": "은퇴한 피아노 조율사가 이사 온 작곡가와 함께 낡은 피아노를 고치며 봄을 맞습니다.",
+    "genres": [
+      "로맨스",
+      "드라마"
+    ],
+    "year": 2024,
+    "rating": "12",
+    "runtime": 110,
+    "posterUrl": "mock/posters/romance.svg",
+    "bannerUrl": "mock/banners/romance.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "midnight-courier",
+    "title": "자정의 배달부",
+    "synopsis": "자정까지 소포 하나를 전해야 하는 배달부가 엉뚱한 사건에 연달아 휘말립니다.",
+    "genres": [
+      "액션",
+      "코미디"
+    ],
+    "year": 2023,
+    "rating": "15",
+    "runtime": 104,
+    "posterUrl": "mock/posters/action.svg",
+    "bannerUrl": "mock/banners/action.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "silent-archive",
+    "title": "조용한 기록실",
+    "synopsis": "폐관을 앞둔 기록 보관소에서 사라진 장부를 찾던 사서가 오래된 사건을 다시 엽니다.",
+    "genres": [
+      "스릴러",
+      "드라마"
+    ],
+    "year": 2020,
+    "rating": "15",
+    "runtime": 116,
+    "posterUrl": "mock/posters/thriller.svg",
+    "bannerUrl": "mock/banners/thriller.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "kite-island",
+    "title": "연 날리는 섬",
+    "synopsis": "바람이 멈춘 섬에 다시 바람을 부르기 위해 아이들이 거대한 연을 만듭니다.",
+    "genres": [
+      "애니메이션",
+      "드라마"
+    ],
+    "year": 2022,
+    "rating": "all",
+    "runtime": 92,
+    "posterUrl": "mock/posters/animation.svg",
+    "bannerUrl": "mock/banners/animation.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "blue-hour-cafe",
+    "title": "푸른 시간 카페",
+    "synopsis": "해 질 녘에만 문을 여는 카페에서 두 단골이 서로의 사연을 조금씩 털어놓습니다.",
+    "genres": [
+      "로맨스",
+      "코미디"
+    ],
+    "year": 2025,
+    "rating": "12",
+    "runtime": 101,
+    "posterUrl": "mock/posters/romance.svg",
+    "bannerUrl": "mock/banners/romance.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "dust-planet",
+    "title": "먼지 행성",
+    "synopsis": "모래 폭풍에 갇힌 개척민들이 고장 난 정착선을 고쳐 행성을 떠나려 합니다.",
+    "genres": [
+      "SF"
+    ],
+    "year": 2019,
+    "rating": "12",
+    "runtime": 119,
+    "posterUrl": "mock/posters/sf.svg",
+    "bannerUrl": "mock/banners/sf.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "harbor-boxer",
+    "title": "항구의 권투 선수",
+    "synopsis": "부두 노동자로 일하던 전직 권투 선수가 마지막 시합을 위해 다시 장갑을 낍니다.",
+    "genres": [
+      "액션",
+      "드라마"
+    ],
+    "year": 2021,
+    "rating": "15",
+    "runtime": 113,
+    "posterUrl": "mock/posters/action.svg",
+    "bannerUrl": "mock/banners/action.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "spring-quiz",
+    "title": "봄날의 퀴즈 대회",
+    "synopsis": "마을 퀴즈 대회 우승 상품을 노리는 세 가족의 소란스러운 일주일을 그립니다.",
+    "genres": [
+      "코미디"
+    ],
+    "year": 2026,
+    "rating": "all",
+    "runtime": 96,
+    "posterUrl": "mock/posters/comedy.svg",
+    "bannerUrl": "mock/banners/comedy.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  },
+  {
+    "id": "frozen-witness",
+    "title": "얼어붙은 증인",
+    "synopsis": "한겨울 산장에 고립된 사람들 사이에서 유일한 증인이 기억을 잃은 채 깨어납니다.",
+    "genres": [
+      "스릴러"
+    ],
+    "year": 2024,
+    "rating": "19",
+    "runtime": 123,
+    "posterUrl": "mock/posters/thriller.svg",
+    "bannerUrl": "mock/banners/thriller.svg",
+    "videoUrl": "mock/videos/sample.mp4",
+    "featured": false
+  }
+]
