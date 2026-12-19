@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GENRES, type Genre, type Movie } from '../../entities/movie'
-import { Link } from '../../shared/router'
+import { MovieCard } from './MovieCard'
 
 // 화살표 한 번에 넘기는 양: 보이는 폭의 90%(기획서 정4)
 const PAGE_RATIO = 0.9
@@ -139,16 +139,7 @@ function GenreRow({ genre, headingId, movies }: GenreRowProps) {
         >
           {movies.map((movie) => (
             <li key={movie.id}>
-              {/* 링크 이름 = 영화 제목(그림은 장르 공용 키 아트라 장식, 정6) */}
-              <Link to={`/movie/${movie.id}`} className="genre-card">
-                <img
-                  className="genre-card-image"
-                  src={`${import.meta.env.BASE_URL}${movie.posterUrl}`}
-                  alt=""
-                  loading="lazy"
-                />
-                <span className="genre-card-title">{movie.title}</span>
-              </Link>
+              <MovieCard movie={movie} />
             </li>
           ))}
         </ul>

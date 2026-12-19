@@ -709,6 +709,191 @@ a {
   background: var(--color-surface);
 }
 
+/* 영화 상세 배경 영역(기획서 #15 6.2): 홈 배너와 같은 방식으로 화면 폭 전체로 넓히고 머리글 바로 아래에 붙임 */
+.movie-hero,
+.movie-hero-placeholder {
+  width: 100vw;
+  margin: calc(var(--space-8) * -1) calc(50% - 50vw) 0;
+}
+
+/* 1024px 미만: 그림(16:9)을 위에, 글자는 그 아래 본문 여백 안에(정3) */
+.movie-hero-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--color-surface);
+}
+
+.movie-hero-body {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding: var(--space-6) var(--layout-gutter) 0;
+}
+
+/* 읽는 중 빈 면: 배경 영역 자리를 미리 잡음 */
+.movie-hero-placeholder {
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface);
+}
+
+.movie-status {
+  margin-top: var(--space-6);
+}
+
+.movie-title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.movie-meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* 관람 등급: 색이 아니라 테두리로만 살짝 구분(정6) */
+.movie-rating {
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.movie-synopsis {
+  max-width: 40rem;
+  margin: 0;
+}
+
+/* 재생: 링크를 강조색 알약 버튼 모양으로(정7, 높이 48px. on-accent/accent 5.18:1) */
+.movie-play {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding-inline: var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.movie-play:hover {
+  filter: brightness(1.1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .movie-play {
+    transition: filter 150ms ease-out;
+  }
+}
+
+@media (min-width: 48rem) {
+  .movie-meta {
+    font-size: var(--font-size-md);
+  }
+}
+
+/* 1024px 이상: 레퍼런스 hero처럼 화면 폭 × 508px에 그림을 깔고 글자를 왼쪽(x 100) 위에 겹침 */
+@media (min-width: 64rem) {
+  .movie-hero,
+  .movie-hero-placeholder {
+    height: 31.75rem;
+    aspect-ratio: auto;
+  }
+
+  .movie-hero {
+    position: relative;
+    /* 배경 영역 안에 쌓임 맥락을 따로 만들어, 그림(z-index -1)이 페이지 배경 뒤로 빠지지 않게 함 */
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .movie-hero-image {
+    position: absolute;
+    inset: 0;
+    /* 트리 순서상 ::before보다 뒤라 위에 그려지므로, 맨 아래 층으로 내려 그라데이션이 보이게 함 */
+    z-index: -1;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* 새 색 없이 배경색 투명도만 달리해 왼쪽·아래를 어둡게(글자 구간은 불투명도 60% 이상으로 대비 확보) */
+  .movie-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, var(--color-bg), transparent 40%),
+      linear-gradient(
+        to right,
+        var(--color-bg) 0%,
+        color-mix(in srgb, var(--color-bg) 85%, transparent) 35%,
+        color-mix(in srgb, var(--color-bg) 60%, transparent) 55%,
+        transparent 100%
+      );
+  }
+
+  .movie-hero-body {
+    position: relative;
+    max-width: calc(40rem + 6.25rem);
+    padding: 0 0 var(--space-16) 6.25rem;
+  }
+
+  .movie-title {
+    font-size: var(--font-size-display);
+  }
+}
+
+/* 같은 장르의 다른 영화(6.3): 홈 장르 줄과 같은 본문 폭(1440에서 x 100·폭 1240, 정12) */
+.movie-related {
+  --hero-peek: 0rem;
+  --card-width: 8.5rem;
+  --card-gap: var(--space-3);
+  width: 100vw;
+  margin: var(--space-12) calc(50% - 50vw) 0;
+  padding-inline: max(var(--layout-gutter), var(--hero-peek));
+}
+
+@media (min-width: 64rem) {
+  .movie-related {
+    --hero-peek: 6.25rem;
+    --card-width: 11rem;
+    --card-gap: var(--space-4);
+  }
+}
+
+/* 가로 넘김 없이 줄바꿈 격자(정10). 위아래 안쪽 여백은 초점 외곽선이 잘리지 않게 */
+.movie-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--card-gap);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+}
+
+.movie-related-list > li {
+  flex: 0 0 var(--card-width);
+  min-width: 0;
+}
+
+.movie-related-placeholder {
+  flex: 0 0 var(--card-width);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.movie-related > .page-lead {
+  margin-top: var(--space-3);
+}
+
 .site-footer {
   padding-block: var(--space-8);
   border-top: 1px solid var(--color-border);

@@ -50,7 +50,7 @@ public/       # 파비콘, mock/(장르별 포스터·배너 SVG) 등 그대로 
 ```
 src/
   app/        # 앱 진입, 라우팅, QueryClient 등 전역 설정
-  pages/      # 홈, 상세, 재생, 검색, 찜
+  pages/      # 홈, 상세(배경 영역 + 같은 장르 목록, 카드는 widgets/genre-rows의 MovieCard), 재생, 검색, 찜
   widgets/    # 슬라이드 배너, 영화 줄 같은 화면 조각
   features/   # 찜하기, 이어보기 저장, 검색 같은 사용자 동작
   entities/   # 영화(movie) 타입·조회

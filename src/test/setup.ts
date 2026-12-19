@@ -17,6 +17,9 @@ if (typeof window.matchMedia !== 'function') {
   }))
 }
 
+// jsdom은 scrollTo를 구현하지 않아 경고를 찍음: 상세 화면이 id가 바뀔 때 맨 위로 올리므로 빈 함수로 대신함
+window.scrollTo = vi.fn()
+
 afterEach(() => {
   cleanup()
 })
