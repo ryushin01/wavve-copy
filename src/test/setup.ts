@@ -19,6 +19,8 @@ if (typeof window.matchMedia !== 'function') {
 
 // jsdom은 scrollTo를 구현하지 않아 경고를 찍음: 상세 화면이 id가 바뀔 때 맨 위로 올리므로 빈 함수로 대신함
 window.scrollTo = vi.fn()
+// scrollIntoView도 jsdom에 없음: 머리글 "장르별"이 장르 줄 묶음으로 옮길 때 씀
+Element.prototype.scrollIntoView = vi.fn()
 
 afterEach(() => {
   cleanup()

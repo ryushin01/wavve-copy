@@ -5,15 +5,10 @@ import { NotFoundPage } from './pages/not-found/NotFoundPage'
 import { SearchPage } from './pages/search/SearchPage'
 import { WatchPage } from './pages/watch/WatchPage'
 import { WishlistPage } from './pages/wishlist/WishlistPage'
-import { Link, usePathname } from './shared/router'
+import { usePathname } from './shared/router'
+import { SiteFooter } from './widgets/site-footer'
+import { SiteHeader } from './widgets/site-header'
 import { matchRoute, type Route } from './app/routes'
-
-// 주 메뉴. current는 aria-current를 붙일 화면(상세·재생은 어느 메뉴에도 붙이지 않음)
-const MENU = [
-  { to: '/', label: '홈', current: 'home' },
-  { to: '/search', label: '검색', current: 'search' },
-  { to: '/wishlist', label: '찜', current: 'wishlist' },
-] as const
 
 function renderPage(route: Route) {
   switch (route.name) {
@@ -32,7 +27,7 @@ function renderPage(route: Route) {
   }
 }
 
-// 화면 틀: 본문 바로가기 → 머리글(로고·주 메뉴) → 본문(주소별 화면) → 바닥글
+// 화면 틀: 본문 바로가기 → 머리글(로고·주 메뉴·아이콘 링크) → 본문(주소별 화면) → 바닥글
 function App() {
   const pathname = usePathname()
   const route = matchRoute(pathname)
@@ -43,6 +38,8 @@ function App() {
   useEffect(() => {
     if (shownPath.current === pathname) return
     shownPath.current = pathname
+    // 주소에 해시(#genres)가 있으면 그 목적지가 초점을 가져가므로 본문으로 옮기지 않음(기획서 #31 정17)
+    if (window.location.hash !== '') return
     mainRef.current?.focus()
   }, [pathname])
 
@@ -51,36 +48,12 @@ function App() {
       <a className="skip-link" href="#main">
         본문 바로가기
       </a>
-      <header className="site-header">
-        <div className="container">
-          <Link className="site-name" to="/">
-            wavve-copy
-          </Link>
-          <nav className="site-nav" aria-label="주 메뉴">
-            <ul>
-              {MENU.map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    aria-current={route.name === item.current ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader current={route.name} />
       {/* tabIndex -1: 바로가기 링크·화면 전환 때 본문이 초점을 받게 함 */}
       <main id="main" ref={mainRef} tabIndex={-1} className="site-main">
         <div className="container">{renderPage(route)}</div>
       </main>
-      <footer className="site-footer">
-        <div className="container">
-          <p>wavve-copy는 학습용 데모이며 실제 서비스가 아닙니다.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   )
 }

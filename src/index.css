@@ -12,6 +12,7 @@
   --color-stage: var(--color-stage);
   --color-text: var(--color-text);
   --color-text-muted: var(--color-text-muted);
+  --color-text-subtle: var(--color-text-subtle);
   --color-accent: var(--color-accent);
   --color-on-accent: var(--color-on-accent);
   --color-link: var(--color-link);
@@ -32,6 +33,8 @@
   --color-stage: #1c2754;
   --color-text: #f2f3f5;
   --color-text-muted: #a6abb8;
+  /* 보조 글자(편수·메타·바닥글 안내): 레퍼런스 #717171 계열을 대비 4.5:1 이상으로 밝힘. bg 5.30·surface 4.75, stage 위에는 쓰지 않음(#31 정14) */
+  --color-text-subtle: #858585;
   --color-accent: #2e5bff;
   --color-on-accent: #ffffff;
   --color-link: #7fa2ff;
@@ -72,7 +75,8 @@
   /* 화면 폭: 본문 최대 폭과 폭별 좌우 여백 */
   --layout-max: 72rem;
   --layout-gutter: var(--space-5);
-  --header-height: 4.5rem;
+  /* 레퍼런스 layout.json header 높이 74px(#31 정6) */
+  --header-height: 4.625rem;
 
   /* 초점 외곽선 */
   --focus-ring-width: 3px;
@@ -166,14 +170,35 @@ a {
   border-bottom: 1px solid var(--color-border);
 }
 
-.site-header .container {
-  display: flex;
+/* 머리글·바닥글 좌우 여백: 홈 장르 줄과 같은 계산(1024px 이상 100px, 그보다 좁으면 --layout-gutter). 화면 폭 전체를 씀(#31 정6·정11) */
+.site-header-inner,
+.site-footer-inner {
+  --hero-peek: 0rem;
+  padding-inline: max(var(--layout-gutter), var(--hero-peek));
+}
+
+@media (min-width: 64rem) {
+  .site-header-inner,
+  .site-footer-inner {
+    --hero-peek: 6.25rem;
+  }
+}
+
+/* 768px 미만: 윗줄(56px) 로고·아이콘, 아랫줄(44px) 주 메뉴. 접지 않음(정7) */
+.site-header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 3.5rem 2.75rem;
+  grid-template-areas:
+    'logo actions'
+    'nav nav';
   align-items: center;
-  min-height: var(--header-height);
 }
 
 /* 서비스 이름 링크: 높이 44px 이상으로 조작 크기 확보 */
 .site-name {
+  grid-area: logo;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -183,29 +208,31 @@ a {
   text-decoration: none;
 }
 
-/* 주 메뉴: 로고 오른쪽에 한 줄. 360px에서도 접지 않음(햄버거 메뉴 없음) */
-.site-header .container {
-  justify-content: space-between;
-  gap: var(--space-4);
+/* 360px에서도 네 항목(약 264px)이 들어가 가로 넘김은 두지 않음(넘김 상자는 첫 링크 초점 외곽선을 자름) */
+.site-nav {
+  grid-area: nav;
+  min-width: 0;
 }
 
+/* 첫 메뉴 글자가 로고 글자와 같은 왼쪽 선에 오도록 링크 안쪽 여백만큼 당김 */
 .site-nav ul {
   display: flex;
-  gap: var(--space-1);
-  margin: 0;
+  gap: var(--space-2);
+  margin: 0 0 0 calc(var(--space-4) * -1);
   padding: 0;
   list-style: none;
 }
 
-/* 메뉴 링크: 높이 44px로 조작 크기 확보, 글자는 본문 색 */
+/* 메뉴 링크: 높이 44px, 16px 보통 굵기. 사이 간격은 안쪽 여백 16px×2 + 8px로 약 40px(정8) */
 .site-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding-inline: var(--space-3);
-  border-radius: var(--radius-pill);
+  padding-inline: var(--space-4);
   color: var(--color-text);
+  font-size: var(--font-size-md);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-nav a:hover {
@@ -218,6 +245,55 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
+}
+
+/* 오른쪽 끝 아이콘 링크 둘(정4·정5): 44×44px, 사이 4px. 마지막 아이콘 오른쪽 끝이 본문 오른쪽 선(1440에서 x 1340)에 맞음 */
+.site-actions {
+  grid-area: actions;
+  display: flex;
+  gap: var(--space-1);
+}
+
+.site-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+}
+
+.site-action:hover {
+  background: var(--color-border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-action {
+    transition: background-color 150ms ease-out;
+  }
+}
+
+/* 768px 이상: 한 줄 74px. 로고 → 48px 띄고 주 메뉴 → 남는 자리 → 아이콘(정6) */
+@media (min-width: 48rem) {
+  .site-header-inner {
+    display: flex;
+    align-items: center;
+    min-height: var(--header-height);
+  }
+
+  .site-nav {
+    margin-left: var(--space-12);
+  }
+
+  /* 한 줄 배치에서는 로고에서 48px을 정확히 띄우려고 당김을 풂 */
+  .site-nav ul {
+    margin-left: 0;
+  }
+
+  .site-actions {
+    margin-left: auto;
+  }
 }
 
 .site-main {
@@ -463,6 +539,8 @@ a {
 /* 배너 아래 편수 안내: .page-lead의 margin: 0보다 뒤에 둬서 위 여백을 살림 */
 .home-status {
   margin-top: var(--space-6);
+  /* 편수 안내: 배경 위 보조 글자(#31 정15) */
+  color: var(--color-text-subtle);
 }
 
 /* 홈 장르별 가로 줄(기획서 #14 6.2): 본문 폭 안(1440에서 x 100·폭 1240, 정8). 화면 전체 폭으로 넓히지 않음 */
@@ -509,7 +587,8 @@ a {
 }
 
 .genre-row-count {
-  color: var(--color-text-muted);
+  /* 편수: 보조 글자 색(#31 정15) */
+  color: var(--color-text-subtle);
   font-size: var(--font-size-sm);
 }
 
@@ -751,7 +830,8 @@ a {
 
 .movie-meta {
   margin: 0;
-  color: var(--color-text-muted);
+  /* 1024px 미만은 그림 아래(배경 위)라 보조 글자 색. 그림 위로 올라가는 1024px 이상은 아래에서 muted로 되돌림(#31 정15) */
+  color: var(--color-text-subtle);
   font-size: var(--font-size-sm);
 }
 
@@ -848,6 +928,11 @@ a {
   .movie-title {
     font-size: var(--font-size-display);
   }
+
+  /* 그림 위 정보 줄: subtle은 그림·무대 위 대비가 모자라 기존 muted 유지 */
+  .movie-meta {
+    color: var(--color-text-muted);
+  }
 }
 
 /* 같은 장르의 다른 영화(6.3): 홈 장르 줄과 같은 본문 폭(1440에서 x 100·폭 1240, 정12) */
@@ -895,13 +980,50 @@ a {
 }
 
 .site-footer {
-  padding-block: var(--space-8);
   border-top: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  background: var(--color-bg);
+  color: var(--color-text-subtle);
   font-size: var(--font-size-sm);
-  text-align: center;
+}
+
+/* 위에서부터 링크 묶음 → 안내 두 줄 → 저작 표기, 왼쪽 정렬(#31 6.3) */
+.site-footer-inner {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding-block: var(--space-8) var(--space-12);
+}
+
+/* 1024px 이상: 레퍼런스 layout.json footer 높이 305px(정11) */
+@media (min-width: 64rem) {
+  .site-footer {
+    min-height: 19.0625rem;
+  }
 }
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 바닥글 링크: 높이 24px 이상(WCAG 2.5.8), 마우스 올림·초점 때만 밑줄 */
+.site-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-footer-links a:hover,
+.site-footer-links a:focus-visible {
+  text-decoration: underline;
 }
