@@ -89,6 +89,43 @@ test.describe('QA 홈 장르별 가로 줄', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
   })
 
+  test('키보드로 더보기를 펼치면 모든 포스터가 보이고 화살표가 숨으며 접기로 돌아온다(AC1)', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const more = dramaRow(page).getByRole('button', { name: '드라마 더보기' })
+    await more.focus()
+    await page.keyboard.press('Enter')
+    const toggle = dramaRow(page).getByRole('button', { name: '드라마 접기' })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    // 펼친 동안은 가로로 넘길 것이 없어 화살표가 접근성 트리에서도 빠짐
+    await expect(dramaRow(page).getByRole('button', { name: /드라마 (이전|다음) 영화/ })).toHaveCount(0)
+    // 펼치면 가로 넘침이 없고 모든 포스터가 화면 폭 안에 있음
+    const overflow = await dramaList(page).evaluate((el) => el.scrollWidth - el.clientWidth)
+    expect(overflow).toBeLessThanOrEqual(1)
+    await toggle.press('Space')
+    await expect(dramaRow(page).getByRole('button', { name: '드라마 더보기' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
+  })
+
+  test('키보드로 다음 화살표를 누르면 줄이 넘어가고 초점이 버튼에 남는다(AC1)', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, '화살표는 마우스 있는 기기에서만 보임(정4)')
+    await page.goto('/')
+    const next = dramaRow(page).getByRole('button', { name: '드라마 다음 영화' })
+    await next.focus()
+    await page.keyboard.press('Enter')
+    await expect.poll(() => dramaList(page).evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
+    await expect(next).toBeFocused()
+    await expect(
+      dramaRow(page).getByRole('button', { name: '드라마 이전 영화' }),
+    ).toHaveAttribute('aria-disabled', 'false')
+  })
+
   test('불러온 뒤 안내 칸에 편수가 글자로 보이고 빈 줄 자리는 사라진다(AC3)', async ({
     page,
   }) => {
