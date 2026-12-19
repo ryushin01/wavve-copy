@@ -1,0 +1,41 @@
+/* 디자인 레퍼런스 https://www.wavve.com/에서 2026-12-19에 기계적으로 뽑은 값(코드 제로 접수 스크립트, 계산된 스타일 기준).
+   팀원은 이 파일을 고치지 않습니다(대표만 변경). 시안·토큰은 이 값을 그대로 인용합니다. */
+:root {
+  --ref-color-bg-1: #252525; /* 배경 · 비중 66% */
+  --ref-color-bg-2: #1b1b1b; /* 배경 · 비중 29% */
+  --ref-color-bg-3: #010101; /* 배경 · 비중 3% */
+  --ref-color-bg-4: #2f2f2f; /* 배경 · 비중 1% */
+  --ref-color-bg-5: #14afff; /* 배경 · 비중 1% */
+  --ref-color-bg-6: #ffffff; /* 배경 · 비중 1% */
+  --ref-color-text-1: #717171; /* 글자 · 비중 46% */
+  --ref-color-text-2: #a5a5a5; /* 글자 · 비중 29% */
+  --ref-color-text-3: #ffffff; /* 글자 · 비중 21% */
+  --ref-color-text-4: #000000; /* 글자 · 비중 2% */
+  --ref-color-text-5: #0000ee; /* 글자 · 비중 2% */
+  --ref-color-border-1: #ffffff; /* 테두리 · 비중 88% */
+  --ref-color-border-2: #2f2f2f; /* 테두리 · 비중 6% */
+  --ref-color-border-3: #252525; /* 테두리 · 비중 6% */
+  --ref-font-family-1: Pretendard, sans-serif; /* 글꼴 · 비중 87% */
+  --ref-font-family-2: WavvePADO, sans-serif; /* 글꼴 · 비중 13% */
+  --ref-font-size-1: 12px; /* 글자 크기 · 비중 58% */
+  --ref-font-size-2: 16px; /* 글자 크기 · 비중 28% */
+  --ref-font-size-3: 14px; /* 글자 크기 · 비중 4% */
+  --ref-font-size-4: 20px; /* 글자 크기 · 비중 4% */
+  --ref-font-size-5: 18px; /* 글자 크기 · 비중 3% */
+  --ref-font-size-6: 24px; /* 글자 크기 · 비중 3% */
+  --ref-font-size-7: 13px; /* 글자 크기 · 비중 1% */
+  --ref-font-weight-1: 400; /* 굵기 · 비중 98% */
+  --ref-font-weight-2: 700; /* 굵기 · 비중 2% */
+  --ref-radius-1: 12px; /* 모서리 · 비중 71% */
+  --ref-radius-2: 4px; /* 모서리 · 비중 27% */
+  --ref-radius-3: 20px; /* 모서리 · 비중 1% */
+  --ref-radius-4: 8px; /* 모서리 · 비중 1% */
+  --ref-space-1: 4px; /* 간격 · 비중 39% */
+  --ref-space-2: 5px; /* 간격 · 비중 13% */
+  --ref-space-3: 18px; /* 간격 · 비중 12% */
+  --ref-space-4: 8px; /* 간격 · 비중 8% */
+  --ref-space-5: 10px; /* 간격 · 비중 7% */
+  --ref-space-6: 80px; /* 간격 · 비중 6% */
+  --ref-space-7: 12px; /* 간격 · 비중 3% */
+  --ref-space-8: 20px; /* 간격 · 비중 3% */
+}
