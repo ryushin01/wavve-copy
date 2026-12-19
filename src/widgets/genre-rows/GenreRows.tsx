@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GENRES, type Genre, type Movie } from '../../entities/movie'
+import { subscribeNavigation } from '../../shared/router'
 import { MovieCard } from './MovieCard'
 
 // 화살표 한 번에 넘기는 양: 보이는 폭의 90%(기획서 정4)
@@ -7,6 +8,8 @@ const PAGE_RATIO = 0.9
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 // 읽는 중 빈 포스터 자리 개수(화면 폭을 채울 만큼)
 const PLACEHOLDER_COUNT = 8
+// 머리글 "장르별" 링크(/#genres)의 목적지(기획서 #31 정2)
+const GENRES_HASH = '#genres'
 
 // 홈 장르별 가로 줄 묶음(기획서 6.2). 영화가 0편인 장르는 줄을 그리지 않음(정1)
 export function GenreRows({ movies }: { movies: Movie[] }) {
@@ -15,9 +18,32 @@ export function GenreRows({ movies }: { movies: Movie[] }) {
     index,
     movies: movies.filter((movie) => movie.genres.includes(genre)),
   })).filter((row) => row.movies.length > 0)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  // 주소 해시가 #genres면 묶음을 화면 위로 올리고 초점을 옮김. 다 그린 뒤(마운트)와 링크를 다시 누를 때마다(6.2)
+  useEffect(() => {
+    const jump = () => {
+      const section = sectionRef.current
+      if (!section || window.location.hash !== GENRES_HASH) return
+      // 동작 줄이기 설정이면 부드러운 스크롤 없이 바로 옮김(3절)
+      const smooth = !window.matchMedia(REDUCED_MOTION).matches
+      section.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' })
+      // 스크롤은 위에서 했으므로 초점 이동이 다시 튀지 않게 막음
+      section.focus({ preventScroll: true })
+    }
+    jump()
+    return subscribeNavigation(jump)
+  }, [])
 
   return (
-    <div className="genre-rows">
+    // tabIndex -1: 링크로 왔을 때만 초점을 받고 Tab 순서에는 끼지 않음
+    <section
+      ref={sectionRef}
+      id="genres"
+      tabIndex={-1}
+      aria-label="장르별 영화"
+      className="genre-rows"
+    >
       {rows.map((row) => (
         <GenreRow
           key={row.genre}
@@ -26,7 +52,7 @@ export function GenreRows({ movies }: { movies: Movie[] }) {
           movies={row.movies}
         />
       ))}
-    </div>
+    </section>
   )
 }
 

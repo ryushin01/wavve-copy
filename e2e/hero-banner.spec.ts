@@ -95,12 +95,13 @@ test.describe('홈 슬라이드 배너 배치(AC5)', () => {
       const box = await banner.boundingBox()
       if (!box) throw new Error('배너 상자를 찾지 못함')
 
-      // 화면 폭 전체, 높이 508, 머리글 바로 아래(머리글 높이 차이만큼 y는 허용)
+      // 화면 폭 전체, 높이 508, 머리글 바로 아래(#31 정7: 768px 미만 머리글은 두 줄이라 y를 머리글 아래 끝과 비교)
       expect(box.x).toBe(0)
       expect(box.width).toBe(viewport.width)
       expect(box.height).toBe(508)
-      expect(box.y).toBeGreaterThan(60)
-      expect(box.y).toBeLessThan(90)
+      const header = await page.getByRole('banner').boundingBox()
+      if (!header) throw new Error('머리글 상자를 찾지 못함')
+      expect(Math.abs(box.y - (header.y + header.height))).toBeLessThanOrEqual(2)
       // 가로 넘침 없음
       const overflow = await page.evaluate(
         'document.documentElement.scrollWidth - document.documentElement.clientWidth',

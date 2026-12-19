@@ -17,8 +17,9 @@ export function toHref(path: string, base = BASE_URL): string {
   return `${base.replace(/\/$/, '')}${path}`
 }
 
-// pushState는 popstate를 내지 않으므로 직접 만든 이벤트로 구독자에게 알림
-function subscribe(onChange: () => void) {
+// pushState는 popstate를 내지 않으므로 직접 만든 이벤트로 구독자에게 알림.
+// 같은 주소를 다시 눌렀을 때도 알려서, 해시 목적지(예: #genres)로 다시 옮길 수 있게 함(기획서 #31 6.2)
+export function subscribeNavigation(onChange: () => void) {
   window.addEventListener('popstate', onChange)
   window.addEventListener(NAVIGATE_EVENT, onChange)
   return () => {
@@ -31,13 +32,14 @@ const getPathname = () => window.location.pathname
 
 // 지금 주소의 앱 안 경로. 뒤로 가기·링크 이동 때 다시 그림
 export function usePathname(): string {
-  return stripBase(useSyncExternalStore(subscribe, getPathname))
+  return stripBase(useSyncExternalStore(subscribeNavigation, getPathname))
 }
 
 export function navigate(path: string) {
   const href = toHref(path)
-  if (href === window.location.pathname) return
-  window.history.pushState(null, '', href)
+  const { pathname, hash } = window.location
+  // 지금 주소와 같으면 기록을 쌓지 않고 알림만 보냄(경로가 같아 화면은 다시 그리지 않음)
+  if (href !== pathname + hash) window.history.pushState(null, '', href)
   window.dispatchEvent(new Event(NAVIGATE_EVENT))
 }
 

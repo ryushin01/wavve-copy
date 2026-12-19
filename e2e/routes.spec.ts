@@ -40,17 +40,29 @@ test.describe('화면 주소', () => {
     await expect(page).toHaveTitle('wavve-copy — 영화 전문 OTT 데모')
   })
 
-  test('360px 폭에서도 로고와 메뉴가 한 줄에 들어간다', async ({ page }) => {
+  // 이슈 #31 정7: 768px 미만은 로고·아이콘 윗줄, 메뉴 아랫줄. 모두 화면 안이고 가로 스크롤 없음
+  test('360px 폭에서도 로고·메뉴·아이콘이 모두 화면 안에 들어간다', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 })
     await page.goto('/')
 
-    const logo = await page.getByRole('link', { name: 'wavve-copy' }).boundingBox()
+    const header = page.getByRole('banner')
+    const logo = await header.getByRole('link', { name: 'wavve-copy' }).boundingBox()
+    const icon = await header.getByRole('link', { name: '내 찜 목록' }).boundingBox()
     const wishlist = await page
       .getByRole('navigation', { name: '주 메뉴' })
-      .getByRole('link', { name: '찜' })
+      .getByRole('link', { name: '찜', exact: true })
       .boundingBox()
-    expect(logo && wishlist && Math.abs(logo.y - wishlist.y)).toBeLessThan(4)
+    // 로고·아이콘은 같은 윗줄, 메뉴는 그 아래 줄
+    expect(logo && icon && Math.abs(logo.y + logo.height / 2 - (icon.y + icon.height / 2))).toBeLessThan(4)
+    expect(logo && wishlist && wishlist.y >= logo.y + logo.height - 1).toBe(true)
     expect(wishlist && wishlist.x + wishlist.width).toBeLessThanOrEqual(360)
+    expect(icon && icon.x + icon.width).toBeLessThanOrEqual(360)
+    // e2e는 DOM 타입이 없어 요소의 ownerDocument로 페이지 폭을 읽음
+    const overflow = await page.getByRole('banner').evaluate((el) => {
+      const root = el.ownerDocument.documentElement
+      return root.scrollWidth - root.clientWidth
+    })
+    expect(overflow).toBeLessThanOrEqual(0)
   })
 
   for (const path of ['/movie/night-harbor', '/search', '/movie/없는-id']) {
