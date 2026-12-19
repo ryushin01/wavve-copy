@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { HomePage } from '../pages/home/HomePage'
-import { MoviePage } from '../pages/movie/MoviePage'
-import { NotFoundPage } from '../pages/not-found/NotFoundPage'
-import { SearchPage } from '../pages/search/SearchPage'
-import { WatchPage } from '../pages/watch/WatchPage'
-import { WishlistPage } from '../pages/wishlist/WishlistPage'
-import { Link, usePathname } from '../shared/router'
-import { matchRoute, type Route } from './routes'
+import { HomePage } from './pages/home/HomePage'
+import { MoviePage } from './pages/movie/MoviePage'
+import { NotFoundPage } from './pages/not-found/NotFoundPage'
+import { SearchPage } from './pages/search/SearchPage'
+import { WatchPage } from './pages/watch/WatchPage'
+import { WishlistPage } from './pages/wishlist/WishlistPage'
+import { Link, usePathname } from './shared/router'
+import { matchRoute, type Route } from './app/routes'
 
 // 주 메뉴. current는 aria-current를 붙일 화면(상세·재생은 어느 메뉴에도 붙이지 않음)
 const MENU = [

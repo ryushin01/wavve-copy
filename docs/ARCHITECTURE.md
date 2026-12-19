@@ -20,7 +20,8 @@ wavve-copy의 구조입니다. "지금 구조"는 0.1.0 저장소에 실제로 �
 ```
 src/
   main.tsx    # 진입점(TanStack Query 클라이언트)
-  app/        # 화면 틀(App.tsx: 본문 바로가기·머리글 메뉴·본문·바닥글)과 주소 표(routes.ts)
+  App.tsx     # 화면 틀(본문 바로가기·머리글 메뉴·본문·바닥글), app 레이어로 봄
+  app/        # 주소 표(routes.ts)
   pages/      # home·movie·watch·search·wishlist·not-found 화면(지금은 자리만)
   entities/movie/ # 영화 Zod 스키마·조회 함수·Query 훅·목 데이터(data/movies.json)
   shared/router/  # History API 라우터(Link·usePathname·useDocumentTitle)

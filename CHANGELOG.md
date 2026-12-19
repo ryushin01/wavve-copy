@@ -19,7 +19,7 @@
 
 ### 변경
 
-- 화면 틀을 `src/App.tsx`에서 `src/app/App.tsx`로 옮기고, 홈 안내 문구를 조회한 영화 편수("영화 N편을 준비했습니다.")로 바꿈.
+- 화면 틀(`src/App.tsx`)에 주 메뉴·화면 전환을 넣고, 홈 안내 문구를 조회한 영화 편수("영화 N편을 준비했습니다.")로 바꿈.
 - `index.html`의 언어를 `ko`로, 제목을 "wavve-copy — 영화 전문 OTT 데모"로 바꿈.
 - `README.md`를 서비스 소개·주요 기능·실행 명령·배포 주소·문서 링크로 새로 씀.
 - `docs/DEVELOPMENT.md`·`docs/DEPLOYMENT.md`를 실제 설정에 맞춤(아직 없는 도구는 "MVP에서 추가 예정", Pages와 관계없는 wrangler 명령 제거).
