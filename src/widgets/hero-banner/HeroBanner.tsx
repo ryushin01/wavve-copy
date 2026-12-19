@@ -52,7 +52,12 @@ export function HeroBanner({ movies }: { movies: Movie[] }) {
   // 목록이 줄어 지금 순서가 범위를 넘으면 첫 장면을 보임
   const current = movies[index] ?? movies[0]
   if (current === undefined) return null
-  const position = `${movies.indexOf(current) + 1} / ${count}`
+  const currentIndex = movies.indexOf(current)
+  const position = `${currentIndex + 1} / ${count}`
+  // 데스크톱에서 양옆에 조금 보이는 이웃 장면(장식, 기획서 6.2)
+  const prevMovie = movies[(currentIndex - 1 + count) % count]
+  const nextMovie = movies[(currentIndex + 1) % count]
+  const imageUrl = (movie: Movie) => `${import.meta.env.BASE_URL}${movie.bannerUrl}`
 
   return (
     <section
@@ -64,67 +69,80 @@ export function HeroBanner({ movies }: { movies: Movie[] }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* 자동 넘김 중엔 낭독하지 않고, 멈췄을 때 버튼으로 바꾼 장면만 낭독 */}
-      <div className="hero-viewport" aria-live={rotating ? 'off' : 'polite'}>
-        {/* key: 장면이 바뀌면 새로 그려 페이드 효과가 다시 돎 */}
-        <div
-          key={current.id}
-          className="hero-slide"
-          role="group"
-          aria-roledescription="slide"
-          aria-label={position}
-        >
-          {/* 장식 그림: 의미는 제목 글자가 전함 */}
-          <img
-            className="hero-image"
-            src={`${import.meta.env.BASE_URL}${current.bannerUrl}`}
-            alt=""
-          />
-          <div className="hero-caption">
-            {/* 링크는 제목 글자에만 두어 이름 = 제목. CSS ::after가 장면 전체를 덮어 배너 어디를 눌러도 상세로 감 */}
-            <h2 className="hero-title">
-              <Link to={`/movie/${current.id}`} className="hero-link">
-                {current.title}
-              </Link>
-            </h2>
-            <p className="hero-meta">
-              {[...current.genres, current.year].join(' · ')}
-            </p>
+      <div className="hero-track">
+        {/* 이웃 장면: 그림만, 낭독·초점 대상 아님. 1편이면 그리지 않음 */}
+        {count > 1 && prevMovie ? (
+          <div className="hero-peek" aria-hidden="true">
+            <img className="hero-image" src={imageUrl(prevMovie)} alt="" />
+          </div>
+        ) : null}
+        {/* 자동 넘김 중엔 낭독하지 않고, 멈췄을 때 버튼으로 바꾼 장면만 낭독 */}
+        <div className="hero-viewport" aria-live={rotating ? 'off' : 'polite'}>
+          {/* key: 장면이 바뀌면 새로 그려 페이드 효과가 다시 돎 */}
+          <div
+            key={current.id}
+            className="hero-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={position}
+          >
+            {/* 장식 그림: 의미는 제목 글자가 전함 */}
+            <img className="hero-image" src={imageUrl(current)} alt="" />
+            <div className="hero-caption">
+              {/* 링크는 제목 글자에만 두어 이름 = 제목. CSS ::after가 장면 전체를 덮어 배너 어디를 눌러도 상세로 감 */}
+              <h2 className="hero-title">
+                <Link to={`/movie/${current.id}`} className="hero-link">
+                  {current.title}
+                </Link>
+              </h2>
+              <p className="hero-meta">
+                {[...current.genres, current.year].join(' · ')}
+              </p>
+            </div>
           </div>
         </div>
+        {count > 1 && nextMovie ? (
+          <div className="hero-peek" aria-hidden="true">
+            <img className="hero-image" src={imageUrl(nextMovie)} alt="" />
+          </div>
+        ) : null}
       </div>
 
+      {/* DOM 순서는 링크 → 이전 → 다음 → 멈춤(Tab 순서), 위치는 CSS로 배너 위에 겹침(정12) */}
       {count > 1 ? (
-        <div className="hero-controls">
+        <>
           <button
             type="button"
-            className="hero-button"
+            className="hero-button hero-arrow hero-arrow-prev"
             aria-label="이전 작품"
             onClick={() => setIndex((index - 1 + count) % count)}
           >
             <span aria-hidden="true">‹</span>
           </button>
-          {/* 장면의 aria-label과 같은 값이라 낭독에서 뺌 */}
-          <span className="hero-position" aria-hidden="true">
-            {position}
-          </span>
           <button
             type="button"
-            className="hero-button"
+            className="hero-button hero-arrow hero-arrow-next"
             aria-label="다음 작품"
             onClick={() => setIndex((index + 1) % count)}
           >
             <span aria-hidden="true">›</span>
           </button>
-          {/* 글자가 상태를 말하므로 aria-pressed는 쓰지 않음(정3) */}
-          <button
-            type="button"
-            className="hero-button hero-toggle"
-            onClick={() => setUserPaused(!paused)}
-          >
-            {paused ? '자동 넘김 시작' : '자동 넘김 멈춤'}
-          </button>
-        </div>
+          <div className="hero-status">
+            {/* 장면의 aria-label과 같은 값이라 낭독에서 뺌 */}
+            <span className="hero-position" aria-hidden="true">
+              {position}
+            </span>
+            {/* 이름(aria-label)이 상태를 말하므로 aria-pressed는 쓰지 않음(정3). 아이콘은 글자 모양(U+FE0E)으로 */}
+            <button
+              type="button"
+              className="hero-button"
+              aria-label={paused ? '자동 넘김 시작' : '자동 넘김 멈춤'}
+              onClick={() => setUserPaused(!paused)}
+            >
+              <span aria-hidden="true">{paused ? '\u25B6\uFE0E' : '\u23F8\uFE0E'}</span>
+            </button>
+          </div>
+        </>
       ) : null}
     </section>
   )

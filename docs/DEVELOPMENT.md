@@ -45,6 +45,7 @@ wavve-copy를 로컬에서 설치·실행·검사하는 방법입니다. 코드 
 
 | 날짜 | 이슈 | 한 것 | 남은 것·주의할 점 |
 |---|---|---|---|
+| 2026-12-19 | #13 | 기획서 V2대로 배너 배치를 레퍼런스 hero로 바꿈: 화면 폭 전체 × 508px(`100vw` + 음수 여백, `.site-main`이 `overflow-x: clip`), 모서리 없음, 화살표 양옆·쪽 표시와 멈춤 아이콘 버튼 오른쪽 아래, 1024px 이상 이웃 장면. AC5 배치 E2E 추가(`e2e/hero-banner.spec.ts`) | 멈춤 버튼은 이제 아이콘이라 이름은 `aria-label`. `--color-stage` 토큰과 DESIGN_SYSTEM의 무대 설명은 쓰이지 않음(문서 정리 대상). 메뉴 높이·영화 줄·바닥글 차이는 다른 이슈 범위 |
 | 2026-12-19 | #13 | QA 되돌림 수정: 768px 이상 배너 제목 크기 미디어 쿼리를 `.hero-title` 기본 규칙 뒤로 옮김(`src/index.css`), `e2e/qa-hero-banner.spec.ts` 26개 통과 | 같은 명시도의 반응형 규칙은 기본 규칙보다 뒤에 둠. 로컬 E2E는 떠 있는 미리보기 서버(4173)를 재사용하므로 CSS를 고친 뒤에는 그 서버를 끄고 다시 돌림 |
 | 2026-12-19 | #13 | 홈 슬라이드 배너(`src/widgets/hero-banner`, 첫 `widgets` 레이어), 홈 `h1` 숨김·편수 안내 아래로, 단위 시험·E2E `e2e/hero-banner.spec.ts`(키보드·6초·상세 이동·동작 줄이기·axe) | jsdom에는 `matchMedia`가 없어 `src/test/setup.ts`에 기본 대역을 둠(시험에서 `vi.stubGlobal`로 덮음). 홈 `h1`은 숨김이라 E2E에서 `toBeVisible` 대신 `toBeAttached`. 배너 링크는 제목 글자에만 걸고 `::after`로 장면 전체를 덮음(이름 = 제목, axe label-content-name-mismatch 회피) |
 | 2026-12-19 | #12 | 목 영화 22편(Zod 검증, `src/entities/movie`)·장르별 키 아트 SVG(`public/mock/`), History API 라우터(`src/shared/router`)·주소 표(`src/app/routes.ts`), 화면 틀(`src/App.tsx`)에 주 메뉴·화면별 `<title>`·전환 때 본문 초점, 다섯 화면 자리(`src/pages/`), E2E `e2e/routes.spec.ts` | 화면 안 링크는 `<a>` 대신 `Link`(`to`는 접두어 없는 앱 안 경로), 탭 제목은 `useDocumentTitle`. 그림·영상 주소는 `mock/…`이라 쓸 때 `import.meta.env.BASE_URL`을 앞에 붙임. `mock/videos/sample.mp4`는 아직 없음(재생 스토리에서 넣음) |

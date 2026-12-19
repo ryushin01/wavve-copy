@@ -223,15 +223,31 @@ a {
 .site-main {
   flex: 1;
   padding-block: var(--space-8);
+  /* 홈 배너(100vw)가 스크롤바 폭만큼 넘쳐도 가로 스크롤이 생기지 않게 자름 */
+  overflow-x: clip;
 }
 
-/* 홈 슬라이드 배너(기획서 6.2): 16:9, 데스크톱에서도 화면 높이의 60%를 넘지 않음 */
-.hero-viewport,
+/* 홈 슬라이드 배너(기획서 V2 6.2): 레퍼런스 layout.json hero처럼 화면 폭 전체 × 508px, 모서리 없음 */
+.hero,
 .hero-placeholder {
-  aspect-ratio: 16 / 9;
-  max-height: 60svh;
-  width: 100%;
-  border-radius: var(--radius-md);
+  /* .container 안에서 화면 폭 전체로 넓힘. 넘치는 스크롤바 폭은 .site-main이 잘라 가로 스크롤이 생기지 않음 */
+  width: 100vw;
+  height: 31.75rem;
+  /* 본문 위 여백을 없애 머리글 바로 아래에 붙임 */
+  margin: calc(var(--space-8) * -1) calc(50% - 50vw) 0;
+}
+
+.hero {
+  /* 데스크톱 이웃 장면이 보이는 폭(레퍼런스 row-1의 x 100px). 1024px 미만은 0 */
+  --hero-peek: 0rem;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    --hero-peek: 6.25rem;
+  }
 }
 
 /* 읽는 중 빈 면: 배너 자리를 미리 잡아 화면이 밀리지 않게 함 */
@@ -239,16 +255,40 @@ a {
   background: var(--color-surface);
 }
 
+/* 이웃 장면 - 지금 장면 - 이웃 장면을 가운데 정렬로 한 줄에. 넘치는 이웃 장면은 .hero가 잘라 가장자리만 보임 */
+.hero-track {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 100%;
+}
+
+.hero-viewport,
+.hero-peek {
+  flex: 0 0 calc(100% - var(--hero-peek) * 2);
+  height: 100%;
+}
+
+/* 1024px 미만은 지금 장면만 폭 전체로 */
+.hero-peek {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .hero-peek {
+    display: block;
+  }
+}
+
 .hero-slide {
   position: relative;
   display: grid;
-  /* 칸을 장면 크기에 고정: 높이가 60svh로 잘려도 그림이 아래 조작 줄을 덮지 않음 */
   grid-template: 100% / 100%;
   height: 100%;
 }
 
 /* 그림과 글자를 같은 칸에 겹침(글자는 아래쪽). 글자 칸을 위치 지정하지 않아 링크 ::after가 장면 전체를 기준으로 덮음 */
-.hero-image,
+.hero-slide .hero-image,
 .hero-caption {
   grid-area: 1 / 1;
   min-width: 0;
@@ -256,7 +296,8 @@ a {
 
 /* 장면 바뀜 페이드: 동작 줄이기 설정이 없을 때만(정6) */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-slide {
+  .hero-slide,
+  .hero-peek {
     animation: hero-fade 200ms ease-out;
   }
 }
@@ -267,7 +308,7 @@ a {
   }
 }
 
-/* 제목 링크: ::after가 장면 전체를 덮어 배너 어디를 눌러도 상세로 감(기획서 정7) */
+/* 제목 링크: 밑줄 없음(정7), ::after가 장면 전체를 덮어 배너 어디를 눌러도 상세로 감 */
 .hero-link {
   color: var(--color-text);
   text-decoration: none;
@@ -277,21 +318,16 @@ a {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-md);
 }
 
-/* 초점 외곽선은 글자 대신 배너 둘레(::after)에 그림 */
+/* 초점 외곽선은 글자 대신 장면 둘레 안쪽(::after)에 그림. 배너가 overflow: hidden이라 바깥에 그리면 잘림 */
 .hero-link:focus-visible {
   outline: none;
 }
 
 .hero-link:focus-visible::after {
   outline: var(--focus-ring-width) solid var(--color-focus);
-  outline-offset: var(--focus-ring-offset);
-}
-
-.hero-link:hover {
-  text-decoration: underline;
+  outline-offset: calc(var(--focus-ring-width) * -1 - var(--focus-ring-offset));
 }
 
 .hero-image {
@@ -299,26 +335,29 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 
-/* 글자 뒤를 배경색으로 짙게 덮어 그림 위에서도 대비를 지킴(--color-text/--color-bg 17.61:1) */
+/* 글자 뒤를 배경색으로 짙게 덮어 그림 위에서도 대비를 지킴(--color-text/--color-bg 17.61:1).
+   오른쪽은 쪽 표시·멈춤 버튼 자리만큼 비워 글자와 겹치지 않게 함 */
 .hero-caption {
   align-self: end;
-  /* 360px에서는 배너 높이가 낮아 위 여백을 줄여 글자가 배너 안에 들어오게 함 */
-  padding: var(--space-8) var(--space-4) var(--space-3);
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: var(--space-16) 9rem var(--space-6) var(--space-4);
   background: linear-gradient(to bottom, transparent, var(--color-bg) 70%);
 }
 
 @media (min-width: 48rem) {
   .hero-caption {
-    padding: var(--space-16) var(--space-8) var(--space-6);
+    padding: var(--space-16) 11rem var(--space-8) var(--space-12);
   }
 }
 
 .hero-title {
+  /* 제목은 두 줄까지 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   margin: 0;
   /* 모바일은 xl, 768px 이상에서 무대 제목 크기 */
   font-size: var(--font-size-xl);
@@ -343,31 +382,17 @@ a {
   text-overflow: ellipsis;
 }
 
-/* 조작 줄: 배너 아래 한 줄(모바일은 꽉 채우고, 768px 이상은 오른쪽 정렬) */
-.hero-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-}
-
-@media (min-width: 48rem) {
-  .hero-controls {
-    justify-content: flex-end;
-  }
-}
-
-/* 조작 버튼: 44×44px 이상 */
+/* 조작 버튼: 44×44px 이상, 그림 위에서도 보이게 반투명 배경색 면 */
 .hero-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding-inline: var(--space-3);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
   color: var(--color-text);
   font: inherit;
   font-size: var(--font-size-xl);
@@ -379,24 +404,47 @@ a {
   border-color: var(--color-text-muted);
 }
 
-/* 멈춤 버튼은 글자 버튼이라 본문 크기, 모바일에서는 남는 폭 끝으로 밀어 둠 */
-.hero-toggle {
-  margin-left: auto;
-  padding-inline: var(--space-4);
-  font-size: var(--font-size-sm);
+/* 화살표: 배너 양옆 가장자리, 세로 가운데(데스크톱은 이웃 장면 위) */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hero-arrow-prev {
+  left: max(var(--space-2), (var(--hero-peek) - 2.75rem) / 2);
+}
+
+.hero-arrow-next {
+  right: max(var(--space-2), (var(--hero-peek) - 2.75rem) / 2);
+}
+
+/* 쪽 표시·멈춤: 지금 장면 안 오른쪽 아래에 겹침(정12) */
+.hero-status {
+  position: absolute;
+  right: calc(var(--hero-peek) + var(--space-4));
+  bottom: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 @media (min-width: 48rem) {
-  .hero-toggle {
-    margin-left: var(--space-2);
+  .hero-status {
+    right: calc(var(--hero-peek) + var(--space-8));
+    bottom: var(--space-8);
   }
 }
 
-.hero-position {
-  min-width: 3.5em;
-  color: var(--color-text-muted);
+/* 멈춤 아이콘은 화살표보다 작게 */
+.hero-status .hero-button {
   font-size: var(--font-size-sm);
-  text-align: center;
+}
+
+.hero-position {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 /* 홈 밖 화면의 제목·안내: 무대 강조 없이 평평하게(강조는 첫 화면 무대 한 곳) */
