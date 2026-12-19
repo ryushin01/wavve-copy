@@ -12,19 +12,25 @@ wavve-copy의 구조입니다. "지금 구조"는 0.1.0 저장소에 실제로 �
 | 스타일 | Tailwind CSS 4(`@tailwindcss/vite`). preflight 없이 테마·유틸리티만 쓰고, 테마는 `src/index.css`의 디자인 토큰을 이어 씀 |
 | 검사 | oxlint(`.oxlintrc.json`), `tsc -b` 타입 검사(`typecheck`) |
 | 시험 | Vitest + Testing Library(jsdom, `src/**/*.test.tsx`), Playwright + axe(`e2e/`, 데스크톱·모바일) |
-| 데이터 | TanStack Query(`src/main.tsx`의 `QueryClientProvider`), Zod 설치. 목 데이터는 MVP 기능에서 추가 |
+| 화면 주소 | 새 패키지 없이 History API로 만든 작은 라우터(`src/shared/router`). 주소 표는 `src/app/routes.ts`(`/`·`/movie/:id`·`/watch/:id`·`/search`·`/wishlist`, 그 밖은 "페이지를 찾을 수 없음"). 배포 접두어(`BASE_URL`)를 떼고 비교하며, 화면이 바뀌면 탭 제목을 바꾸고 본문에 초점을 옮김 |
+| 데이터 | TanStack Query(`src/main.tsx`의 `QueryClientProvider`). 가상 영화 22편 목 데이터(`src/entities/movie/data/movies.json`)를 Zod 스키마(`model.ts`)로 검증해 조회 함수(`getMovies`·`getMovie`)와 Query 훅(`useMovies`·`useMovie`)으로 읽음. 장르별 자체 키 아트 SVG는 `public/mock/` |
 | 배포 | GitHub Pages(`.github/workflows/deploy.yml`), `vite.config.ts`의 `base`는 `BASE_PATH` 환경 변수(배포 때 `/wavve-copy/`) |
 | CI | `.github/workflows/ci.yml`의 `check`(lint·typecheck·test·build 가운데 `package.json`에 있는 스크립트만 실행) |
 
 ```
 src/
   main.tsx    # 진입점(TanStack Query 클라이언트)
-  App.tsx     # 기본 화면 틀(본문 바로가기·머리글·본문·바닥글)
+  app/        # 화면 틀(App.tsx: 본문 바로가기·머리글 메뉴·본문·바닥글)과 주소 표(routes.ts)
+  pages/      # home·movie·watch·search·wishlist·not-found 화면(지금은 자리만)
+  entities/movie/ # 영화 Zod 스키마·조회 함수·Query 훅·목 데이터(data/movies.json)
+  shared/router/  # History API 라우터(Link·usePathname·useDocumentTitle)
   index.css   # Tailwind 불러오기, 디자인 토큰(:root CSS 변수)과 틀 스타일
   test/setup.ts # Vitest 준비(jest-dom 매처)
 e2e/          # Playwright E2E·axe 검사
-public/       # 파비콘 등 그대로 복사되는 파일
+public/       # 파비콘, mock/(장르별 포스터·배너 SVG) 등 그대로 복사되는 파일
 ```
+
+레이어는 `app` → `pages` → `entities` → `shared` 순서로만 불러옵니다(아래 레이어가 위 레이어를 불러오지 않음).
 
 ## 계획 구조(0.2.0 MVP)
 
