@@ -316,10 +316,6 @@ a {
   .hero-caption {
     padding: var(--space-16) var(--space-8) var(--space-6);
   }
-
-  .hero-title {
-    font-size: var(--font-size-display);
-  }
 }
 
 .hero-title {
@@ -329,6 +325,13 @@ a {
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   letter-spacing: -0.02em;
+}
+
+/* 같은 명시도라 기본 규칙보다 뒤에 둬야 768px 이상에서 덮이지 않음 */
+@media (min-width: 48rem) {
+  .hero-title {
+    font-size: var(--font-size-display);
+  }
 }
 
 /* 한 줄 소개: 좁은 폭에서는 줄임표로 한 줄 */

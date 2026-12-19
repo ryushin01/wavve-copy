@@ -45,6 +45,7 @@ wavve-copy를 로컬에서 설치·실행·검사하는 방법입니다. 코드 
 
 | 날짜 | 이슈 | 한 것 | 남은 것·주의할 점 |
 |---|---|---|---|
+| 2026-12-19 | #13 | QA 되돌림 수정: 768px 이상 배너 제목 크기 미디어 쿼리를 `.hero-title` 기본 규칙 뒤로 옮김(`src/index.css`), `e2e/qa-hero-banner.spec.ts` 26개 통과 | 같은 명시도의 반응형 규칙은 기본 규칙보다 뒤에 둠. 로컬 E2E는 떠 있는 미리보기 서버(4173)를 재사용하므로 CSS를 고친 뒤에는 그 서버를 끄고 다시 돌림 |
 | 2026-12-19 | #13 | 홈 슬라이드 배너(`src/widgets/hero-banner`, 첫 `widgets` 레이어), 홈 `h1` 숨김·편수 안내 아래로, 단위 시험·E2E `e2e/hero-banner.spec.ts`(키보드·6초·상세 이동·동작 줄이기·axe) | jsdom에는 `matchMedia`가 없어 `src/test/setup.ts`에 기본 대역을 둠(시험에서 `vi.stubGlobal`로 덮음). 홈 `h1`은 숨김이라 E2E에서 `toBeVisible` 대신 `toBeAttached`. 배너 링크는 제목 글자에만 걸고 `::after`로 장면 전체를 덮음(이름 = 제목, axe label-content-name-mismatch 회피) |
 | 2026-12-19 | #12 | 목 영화 22편(Zod 검증, `src/entities/movie`)·장르별 키 아트 SVG(`public/mock/`), History API 라우터(`src/shared/router`)·주소 표(`src/app/routes.ts`), 화면 틀(`src/App.tsx`)에 주 메뉴·화면별 `<title>`·전환 때 본문 초점, 다섯 화면 자리(`src/pages/`), E2E `e2e/routes.spec.ts` | 화면 안 링크는 `<a>` 대신 `Link`(`to`는 접두어 없는 앱 안 경로), 탭 제목은 `useDocumentTitle`. 그림·영상 주소는 `mock/…`이라 쓸 때 `import.meta.env.BASE_URL`을 앞에 붙임. `mock/videos/sample.mp4`는 아직 없음(재생 스토리에서 넣음) |
 | 2026-12-19 | #11 | Tailwind CSS·TanStack Query·Zod·Vitest·Testing Library·Playwright·axe 설치, `typecheck`·`test`·`e2e` 스크립트, 첫 단위 시험·E2E(axe), 문서 명령 표 | Tailwind는 preflight 없이 토큰 유틸리티만(`bg-surface`·`text-text-muted`·`rounded-md` 등, 기본 색 묶음 없음). E2E는 CI에 없으니 로컬에서 돌림. 기존 `.container` 등 CSS 클래스는 그대로 둠 |
