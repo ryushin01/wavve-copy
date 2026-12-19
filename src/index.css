@@ -225,37 +225,175 @@ a {
   padding-block: var(--space-8);
 }
 
-/* 첫 화면 무대: 왼쪽 위 남색에서 배경색으로 옅어지는 그라데이션 */
-.stage {
-  padding: var(--space-12) var(--space-6);
-  border: 1px solid var(--color-border);
+/* 홈 슬라이드 배너(기획서 6.2): 16:9, 데스크톱에서도 화면 높이의 60%를 넘지 않음 */
+.hero-viewport,
+.hero-placeholder {
+  aspect-ratio: 16 / 9;
+  max-height: 60svh;
+  width: 100%;
   border-radius: var(--radius-md);
-  background: linear-gradient(
-    135deg,
-    var(--color-stage) 0%,
-    var(--color-bg) 70%
-  );
 }
 
-@media (min-width: 48rem) {
-  .stage {
-    padding: var(--space-16) var(--space-8);
+/* 읽는 중 빈 면: 배너 자리를 미리 잡아 화면이 밀리지 않게 함 */
+.hero-placeholder {
+  background: var(--color-surface);
+}
+
+.hero-slide {
+  position: relative;
+  display: grid;
+  /* 칸을 장면 크기에 고정: 높이가 60svh로 잘려도 그림이 아래 조작 줄을 덮지 않음 */
+  grid-template: 100% / 100%;
+  height: 100%;
+}
+
+/* 그림과 글자를 같은 칸에 겹침(글자는 아래쪽). 글자 칸을 위치 지정하지 않아 링크 ::after가 장면 전체를 기준으로 덮음 */
+.hero-image,
+.hero-caption {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* 장면 바뀜 페이드: 동작 줄이기 설정이 없을 때만(정6) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide {
+    animation: hero-fade 200ms ease-out;
   }
 }
 
-.stage-title {
-  margin: 0 0 var(--space-6);
-  font-size: var(--font-size-display);
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 제목 링크: ::after가 장면 전체를 덮어 배너 어디를 눌러도 상세로 감(기획서 정7) */
+.hero-link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.hero-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+/* 초점 외곽선은 글자 대신 배너 둘레(::after)에 그림 */
+.hero-link:focus-visible {
+  outline: none;
+}
+
+.hero-link:focus-visible::after {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.hero-link:hover {
+  text-decoration: underline;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+/* 글자 뒤를 배경색으로 짙게 덮어 그림 위에서도 대비를 지킴(--color-text/--color-bg 17.61:1) */
+.hero-caption {
+  align-self: end;
+  /* 360px에서는 배너 높이가 낮아 위 여백을 줄여 글자가 배너 안에 들어오게 함 */
+  padding: var(--space-8) var(--space-4) var(--space-3);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: linear-gradient(to bottom, transparent, var(--color-bg) 70%);
+}
+
+@media (min-width: 48rem) {
+  .hero-caption {
+    padding: var(--space-16) var(--space-8) var(--space-6);
+  }
+
+  .hero-title {
+    font-size: var(--font-size-display);
+  }
+}
+
+.hero-title {
+  margin: 0;
+  /* 모바일은 xl, 768px 이상에서 무대 제목 크기 */
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   letter-spacing: -0.02em;
 }
 
-.stage-lead {
-  margin: 0;
-  max-width: 40em;
+/* 한 줄 소개: 좁은 폭에서는 줄임표로 한 줄 */
+.hero-meta {
+  margin: var(--space-2) 0 0;
+  overflow: hidden;
   color: var(--color-text-muted);
-  font-size: var(--font-size-lg);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 조작 줄: 배너 아래 한 줄(모바일은 꽉 채우고, 768px 이상은 오른쪽 정렬) */
+.hero-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .hero-controls {
+    justify-content: flex-end;
+  }
+}
+
+/* 조작 버튼: 44×44px 이상 */
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-xl);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hero-button:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* 멈춤 버튼은 글자 버튼이라 본문 크기, 모바일에서는 남는 폭 끝으로 밀어 둠 */
+.hero-toggle {
+  margin-left: auto;
+  padding-inline: var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+@media (min-width: 48rem) {
+  .hero-toggle {
+    margin-left: var(--space-2);
+  }
+}
+
+.hero-position {
+  min-width: 3.5em;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
 }
 
 /* 홈 밖 화면의 제목·안내: 무대 강조 없이 평평하게(강조는 첫 화면 무대 한 곳) */
@@ -269,6 +407,11 @@ a {
 .page-lead {
   margin: 0;
   color: var(--color-text-muted);
+}
+
+/* 배너 아래 편수 안내: .page-lead의 margin: 0보다 뒤에 둬서 위 여백을 살림 */
+.home-status {
+  margin-top: var(--space-6);
 }
 
 .site-footer {

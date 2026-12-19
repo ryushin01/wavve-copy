@@ -8,9 +8,10 @@ test.describe('첫 화면', () => {
     await page.goto('/')
 
     await expect(page).toHaveTitle(/wavve-copy/)
+    // 홈 h1은 배너에 자리를 내주고 화면에서 숨김(낭독기용, 이슈 #13 정8)
     await expect(
       page.getByRole('heading', { level: 1, name: '영화 전문 OTT' }),
-    ).toBeVisible()
+    ).toBeAttached()
 
     // 첫 Tab은 본문 바로가기, Enter로 본문(main)이 초점을 받음
     await page.keyboard.press('Tab')

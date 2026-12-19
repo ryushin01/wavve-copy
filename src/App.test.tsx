@@ -61,6 +61,21 @@ describe('화면별 주소·제목(AC2·AC3)', () => {
     expect(document.title).toBe('wavve-copy — 영화 전문 OTT 데모')
   })
 
+  it('홈 맨 위에 추천 영화 배너가 편수 안내보다 앞에 있고 첫 장면은 "1 / 4"다', async () => {
+    renderAt('/')
+
+    const banner = await screen.findByRole('region', { name: '추천 영화' })
+    const status = await screen.findByText(/영화 \d+편을 준비했습니다/)
+    expect(
+      banner.compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(within(banner).getByRole('group')).toHaveAccessibleName('1 / 4')
+    expect(within(banner).getByRole('link', { name: '밤의 항구' })).toHaveAttribute(
+      'href',
+      '/movie/night-harbor',
+    )
+  })
+
   it.each([
     ['/search', '검색', '검색 — wavve-copy', '검색'],
     ['/wishlist', '찜 목록', '찜 목록 — wavve-copy', '찜'],
