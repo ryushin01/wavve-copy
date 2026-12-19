@@ -1,0 +1,88 @@
+{
+  "source": "https://www.wavve.com/",
+  "day": "2026-12-19",
+  "desktop": {
+    "width": 1440,
+    "height": 900,
+    "pageHeight": 7651,
+    "regions": [
+      {
+        "name": "header",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 74
+      },
+      {
+        "name": "nav",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 74
+      },
+      {
+        "name": "hero",
+        "x": 0,
+        "y": 74,
+        "width": 1440,
+        "height": 508
+      },
+      {
+        "name": "row-1",
+        "x": 100,
+        "y": 778,
+        "width": 1240,
+        "height": 163
+      },
+      {
+        "name": "footer",
+        "x": 0,
+        "y": 7346,
+        "width": 1440,
+        "height": 305
+      }
+    ]
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "pageHeight": 8095,
+    "regions": [
+      {
+        "name": "header",
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 74
+      },
+      {
+        "name": "nav",
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 74
+      },
+      {
+        "name": "hero",
+        "x": 0,
+        "y": 74,
+        "width": 390,
+        "height": 508
+      },
+      {
+        "name": "row-1",
+        "x": 100,
+        "y": 778,
+        "width": 290,
+        "height": 163
+      },
+      {
+        "name": "footer",
+        "x": 0,
+        "y": 7790,
+        "width": 390,
+        "height": 305
+      }
+    ]
+  }
+}
