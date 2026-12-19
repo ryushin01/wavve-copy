@@ -20,3 +20,4 @@ jobs:
       - run: if jq -e '.scripts.typecheck' package.json > /dev/null; then pnpm run typecheck; fi
       - run: if jq -e '.scripts.test' package.json > /dev/null; then pnpm run test; fi
       - run: if jq -e '.scripts.build' package.json > /dev/null; then pnpm run build; fi
+      - run: if jq -e '.scripts.e2e' package.json > /dev/null; then pnpm exec playwright install --with-deps chromium && pnpm run e2e; fi
