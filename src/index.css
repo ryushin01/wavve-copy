@@ -808,6 +808,8 @@ a {
 
   .movie-hero {
     position: relative;
+    /* 배경 영역 안에 쌓임 맥락을 따로 만들어, 그림(z-index -1)이 페이지 배경 뒤로 빠지지 않게 함 */
+    isolation: isolate;
     display: flex;
     align-items: flex-end;
   }
@@ -815,6 +817,8 @@ a {
   .movie-hero-image {
     position: absolute;
     inset: 0;
+    /* 트리 순서상 ::before보다 뒤라 위에 그려지므로, 맨 아래 층으로 내려 그라데이션이 보이게 함 */
+    z-index: -1;
     height: 100%;
     aspect-ratio: auto;
   }

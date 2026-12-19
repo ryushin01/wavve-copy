@@ -43,6 +43,23 @@ test.describe('영화 상세 화면', () => {
     expect(Math.abs((list?.width ?? 0) - 1240)).toBeLessThanOrEqual(2)
   })
 
+  test('1440 폭에서 왼쪽·아래 그라데이션이 배경 그림 위에 깔린다(AC1, 디자인 QA 되돌림)', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, '데스크톱 배치 검사')
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/movie/night-harbor')
+    const box = await hero(page).boundingBox()
+    if (!box) throw new Error('배경 영역을 찾지 못함')
+
+    // 가상 요소(::before)는 그 주인 요소로 잡히므로, 그림이 위에 있으면 img가, 그라데이션이 위면 section이 잡힘
+    const topTag = await page.evaluate<string>(
+      `document.elementFromPoint(${box.x + box.width - 10}, ${box.y + box.height - 10})?.tagName ?? ''`,
+    )
+    expect(topTag).toBe('SECTION')
+  })
+
   test('390 폭에서 가로 스크롤 없이 그림 아래 제목·재생이 보인다(AC1)', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/movie/night-harbor')
