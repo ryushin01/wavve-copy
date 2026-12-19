@@ -1,0 +1,58 @@
+# 아키텍처
+
+wavve-copy의 구조입니다. "지금 구조"는 0.1.0 저장소에 실제로 있는 것이고, "계획 구조"는 0.2.0 MVP에서 만들 것입니다([ROADMAP](ROADMAP.md), [결정 기록](DECISIONS.md)). 계획이 코드로 들어가면 같은 PR에서 이 문서를 고칩니다.
+
+## 지금 구조(0.1.0)
+
+| 영역 | 내용 |
+|---|---|
+| 화면 | React 19, Vite 8 뼈대(`src/main.tsx`·`src/App.tsx`) |
+| 언어 | TypeScript(`tsconfig.app.json`·`tsconfig.node.json`) |
+| 컴파일 | `@vitejs/plugin-react` + `babel-plugin-react-compiler`(React Compiler) |
+| 검사 | oxlint(`.oxlintrc.json`), 빌드 때 `tsc -b` 타입 검사 |
+| 데이터 | 없음(목 데이터는 MVP에서 추가) |
+| 배포 | GitHub Pages(`.github/workflows/deploy.yml`), `vite.config.ts`의 `base`는 `BASE_PATH` 환경 변수(배포 때 `/wavve-copy/`) |
+| CI | `.github/workflows/ci.yml`의 `check`(lint·typecheck·test·build 가운데 `package.json`에 있는 스크립트만 실행) |
+
+```
+src/
+  main.tsx    # 진입점
+  App.tsx     # 뼈대 화면
+  assets/     # 뼈대 이미지
+public/       # 파비콘 등 그대로 복사되는 파일
+```
+
+## 계획 구조(0.2.0 MVP)
+
+### 기술
+
+- 스타일: Tailwind CSS
+- 데이터: 저장소 안 목 데이터(JSON)를 TanStack Query로 읽음. 서버·외부 API 없음.
+- 재생: 목 데이터 mp4를 기본 `video` 요소로 재생(재생·일시정지·탐색·음량·전체 화면). HLS·화질 선택은 뒤로 미룸.
+- 브라우저 저장: 찜·이어보기를 localStorage에 저장(기기 간 동기화는 "서버 필요"로 범위 밖).
+- 테스트: Vitest(단위·컴포넌트), Playwright + axe(화면 흐름·접근성)
+
+### 폴더(FSD)
+
+```
+src/
+  app/        # 앱 진입, 라우팅, QueryClient 등 전역 설정
+  pages/      # 홈, 상세, 재생, 검색, 찜
+  widgets/    # 슬라이드 배너, 영화 줄 같은 화면 조각
+  features/   # 찜하기, 이어보기 저장, 검색 같은 사용자 동작
+  entities/   # 영화(movie) 타입·조회
+  shared/     # 공통 UI, 유틸, 목 데이터
+```
+
+레이어 이름과 경계는 MVP의 "개발 기반 마무리" 작업에서 확정합니다.
+
+### 데이터 흐름
+
+1. 화면이 `entities/movie`의 조회 함수를 TanStack Query로 부릅니다.
+2. 조회 함수는 목 데이터(JSON)를 읽어 돌려줍니다. 나중에 서버가 생기면 이 함수만 API 호출로 바꿉니다.
+3. 찜·이어보기는 `features`에서 localStorage를 읽고 씁니다.
+
+## 범위
+
+- 화면 폭 360px~1440px 이상 반응형. TV·앱 화면은 범위 밖.
+- 로그인·결제·관리자 기능은 서버가 필요하므로 범위 밖(ROADMAP "범위 밖: 서버 필요").

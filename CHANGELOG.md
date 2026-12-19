@@ -7,6 +7,12 @@
 ### 추가
 
 - 버전별 계획과 MVP 항목(`docs/ROADMAP.md`), 파트별 WBS(`docs/wbs/`).
+- 기본 문서: 보안 정책(`SECURITY.md`), 아키텍처(`docs/ARCHITECTURE.md`).
+
+### 변경
+
+- `README.md`를 서비스 소개·주요 기능·실행 명령·배포 주소·문서 링크로 새로 씀.
+- `docs/DEVELOPMENT.md`·`docs/DEPLOYMENT.md`를 실제 설정에 맞춤(아직 없는 도구는 "MVP에서 추가 예정", Pages와 관계없는 wrangler 명령 제거).
 
 ## 0.1.0 - 2026-12-19
 

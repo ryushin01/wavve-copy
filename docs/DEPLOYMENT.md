@@ -1,10 +1,10 @@
 # 배포 가이드
 
-wavve-copy의 배포 방법입니다. 코드 제로 접수 스크립트가 새 프로젝트 양식으로 만든 틀이므로, 배포 연결을 마치면 실제 설정에 맞게 고칩니다.
+wavve-copy의 배포 방법입니다. 배포 설정(`.github/workflows/deploy.yml`·`vite.config.ts`)이 바뀌면 같은 PR에서 이 문서를 고칩니다.
 
 ## 배포처와 주소
 
-| 배포처 | 주소 꼴 |
+| 배포처 | 주소 |
 |---|---|
 | GitHub Pages(기본) | `https://ryushin01.github.io/wavve-copy/` |
 
@@ -19,5 +19,5 @@ wavve-copy의 배포 방법입니다. 코드 제로 접수 스크립트가 새 �
 
 ## 배포 뒤 확인과 되돌리기
 
-- 운영 배포가 병합 커밋인지(`gh run list -w deploy.yml` 또는 `bunx wrangler deployments list`), 운영 주소가 200인지 확인합니다.
+- 운영 배포가 병합 커밋인지(`gh run list -w deploy.yml`), 운영 주소가 200인지 확인합니다.
 - 운영 주소가 응답하지 않거나 화면이 깨지면 문제 커밋을 되돌리는 PR을 병합해 앞 버전으로 다시 배포한 뒤 원인을 고칩니다.
