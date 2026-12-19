@@ -583,9 +583,10 @@ a {
     right: 0;
   }
 
-  /* 덮개 없는 이웃 장면 그림 위에서도 꺾쇠가 묻히지 않게 배경색 그림자 */
+  /* 면 없는 꺾쇠가 밝은 그림 위에서도 3:1을 지키게(WCAG 1.4.11) 촘촘한 검은 외곽 그림자를 겹쳐
+     바로 옆 픽셀을 그림과 상관없이 어둡게 함. 1px 두 겹은 윤곽, 3px는 그 바깥 번짐 */
   .hero-chevron {
-    filter: drop-shadow(0 0 var(--space-1) var(--color-bg));
+    filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000) drop-shadow(0 0 3px #000);
   }
 
   /* 쪽 표시·멈춤 묶음: 장면 오른쪽·아래 끝에서 24px */
