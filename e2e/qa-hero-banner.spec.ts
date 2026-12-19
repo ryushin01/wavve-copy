@@ -175,4 +175,35 @@ test.describe('QA 홈 슬라이드 배너', () => {
       .analyze()
     expect(results.violations).toEqual([])
   })
+
+  // V2: 화면 폭 전체(100vw) 배너가 스크롤바 폭만큼 가로로 넘치지 않는지
+  test('1440px 폭에서 가로 넘침이 없고 배너가 화면 폭 전체다(AC1·디자인 기준)', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+    await expect(slide(page)).toBeVisible()
+    const overflow = await page.evaluate(
+      'document.documentElement.scrollWidth - document.documentElement.clientWidth',
+    )
+    expect(overflow).toBeLessThanOrEqual(0)
+    const box = await banner(page).boundingBox()
+    expect(box?.x).toBe(0)
+    expect(box?.height).toBe(508)
+  })
+
+})
+
+// 터치로 다음을 누른 뒤 배너 밖을 누르면 다시 자동으로 넘어가야 함(리뷰 Nit의 실제 영향 확인)
+// 건너뜀을 늘리지 않으려고 데스크톱 프로젝트에도 터치를 켜서 두 기기 모두에서 돌림
+test.describe('QA 홈 슬라이드 배너(터치)', () => {
+  test.use({ hasTouch: true })
+
+  test('터치로 다음을 누르고 배너 밖을 누르면 다시 넘긴다(AC1)', async ({ page }) => {
+    await page.clock.install()
+    await page.goto('/')
+    await banner(page).getByRole('button', { name: '다음 작품' }).tap()
+    await expect(slide(page)).toHaveAccessibleName('2 / 4')
+    await page.getByText(/영화 \d+편을 준비했습니다/).tap()
+    await page.clock.runFor(6000)
+    await expect(slide(page)).toHaveAccessibleName('3 / 4')
+  })
 })
