@@ -9,16 +9,20 @@ wavve-copy의 구조입니다. "지금 구조"는 0.1.0 저장소에 실제로 �
 | 화면 | React 19, Vite 8. 기본 화면 틀(`src/App.tsx`)과 디자인 토큰(`src/index.css`의 CSS 변수, [디자인 시스템](DESIGN_SYSTEM.md)) |
 | 언어 | TypeScript(`tsconfig.app.json`·`tsconfig.node.json`) |
 | 컴파일 | `@vitejs/plugin-react` + `babel-plugin-react-compiler`(React Compiler) |
-| 검사 | oxlint(`.oxlintrc.json`), 빌드 때 `tsc -b` 타입 검사 |
-| 데이터 | 없음(목 데이터는 MVP에서 추가) |
+| 스타일 | Tailwind CSS 4(`@tailwindcss/vite`). preflight 없이 테마·유틸리티만 쓰고, 테마는 `src/index.css`의 디자인 토큰을 이어 씀 |
+| 검사 | oxlint(`.oxlintrc.json`), `tsc -b` 타입 검사(`typecheck`) |
+| 시험 | Vitest + Testing Library(jsdom, `src/**/*.test.tsx`), Playwright + axe(`e2e/`, 데스크톱·모바일) |
+| 데이터 | TanStack Query(`src/main.tsx`의 `QueryClientProvider`), Zod 설치. 목 데이터는 MVP 기능에서 추가 |
 | 배포 | GitHub Pages(`.github/workflows/deploy.yml`), `vite.config.ts`의 `base`는 `BASE_PATH` 환경 변수(배포 때 `/wavve-copy/`) |
 | CI | `.github/workflows/ci.yml`의 `check`(lint·typecheck·test·build 가운데 `package.json`에 있는 스크립트만 실행) |
 
 ```
 src/
-  main.tsx    # 진입점
+  main.tsx    # 진입점(TanStack Query 클라이언트)
   App.tsx     # 기본 화면 틀(본문 바로가기·머리글·본문·바닥글)
-  index.css   # 디자인 토큰(:root CSS 변수)과 틀 스타일
+  index.css   # Tailwind 불러오기, 디자인 토큰(:root CSS 변수)과 틀 스타일
+  test/setup.ts # Vitest 준비(jest-dom 매처)
+e2e/          # Playwright E2E·axe 검사
 public/       # 파비콘 등 그대로 복사되는 파일
 ```
 

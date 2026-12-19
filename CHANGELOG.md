@@ -6,6 +6,8 @@
 
 ### 추가
 
+- 개발 기반: Tailwind CSS 4(디자인 토큰을 테마로 이어 씀, preflight 없음), TanStack Query(`QueryClientProvider`), Zod, Vitest + Testing Library, Playwright + axe.
+- 스크립트 `typecheck`·`test`·`e2e`와 첫 시험(기본 화면 틀 단위 시험, 첫 화면 E2E·axe 접근성 검사). CI는 `typecheck`·`test`도 돌림.
 - 디자인 시스템 문서(`docs/DESIGN_SYSTEM.md`)와 디자인 토큰(`src/index.css`의 CSS 변수, 디자인 B안).
 - 기본 화면 틀: 본문 바로가기, 머리글(서비스 이름), 첫 화면 무대(제목·안내 문구), 바닥글.
 - 버전별 계획과 MVP 항목(`docs/ROADMAP.md`), 파트별 WBS(`docs/wbs/`).

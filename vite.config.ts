@@ -1,5 +1,7 @@
+/// <reference types="vitest/config" />
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
@@ -8,6 +10,14 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [
     react(),
-    babel({ presets: [reactCompilerPreset()] })
+    babel({ presets: [reactCompilerPreset()] }),
+    tailwindcss(),
   ],
+  test: {
+    // 컴포넌트 시험은 브라우저 대신 jsdom에서 돌림
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    // Playwright E2E(e2e/)는 Vitest가 아니라 pnpm run e2e로 돌림
+    include: ['src/**/*.test.{ts,tsx}'],
+  },
 })

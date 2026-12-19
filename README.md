@@ -28,13 +28,16 @@ Node.js LTS와 pnpm(`package.json`의 `packageManager` 버전)이 필요합니�
 | 설치 | `pnpm install` |
 | 개발 서버 | `pnpm run dev` |
 | 검사(lint) | `pnpm run lint` |
+| 타입 검사 | `pnpm run typecheck` |
+| 단위 시험(Vitest) | `pnpm run test` |
 | 빌드 | `pnpm run build` |
-| 검사 전체(CI와 같음) | `pnpm run lint && pnpm run build` |
+| E2E·접근성(Playwright + axe) | `pnpm run e2e` |
+| 검사 전체(CI와 같음) | `pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build` |
 | 빌드 미리 보기 | `pnpm run preview` |
 
 ## 기술 구성
 
-React 19 + Vite 8 + TypeScript(React Compiler), 검사는 oxlint, 배포는 GitHub Pages입니다. Tailwind CSS·TanStack Query·Vitest·Playwright + axe는 MVP에서 추가합니다. 자세한 구조는 [아키텍처](docs/ARCHITECTURE.md)를 봅니다.
+React 19 + Vite 8 + TypeScript(React Compiler), 스타일은 Tailwind CSS, 데이터는 TanStack Query와 Zod(목 데이터 검증), 검사는 oxlint, 시험은 Vitest + Testing Library와 Playwright + axe, 배포는 GitHub Pages입니다. 자세한 구조는 [아키텍처](docs/ARCHITECTURE.md)를 봅니다.
 
 ## 문서
 
