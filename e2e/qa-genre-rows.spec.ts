@@ -34,16 +34,16 @@ test.describe('QA 홈 장르별 가로 줄', () => {
     await list.scrollIntoViewIfNeeded()
     const box = await list.boundingBox()
     if (!box) throw new Error('드라마 줄 위치를 찾지 못함')
-    // CDP 터치 밀기: 오른쪽에서 왼쪽으로 손가락을 밂
+    // 실제 터치 사건으로 오른쪽에서 왼쪽으로 손가락을 밂(시작 → 여러 번 이동 → 뗌).
+    // CDP 스크롤 제스처(synthesizeScrollGesture)는 CI 리눅스 headless에서 줄을 밀지 못해 실패했음
     const cdp = await page.context().newCDPSession(page)
-    await cdp.send('Input.synthesizeScrollGesture', {
-      x: Math.round(box.x + box.width * 0.8),
-      y: Math.round(box.y + box.height / 2),
-      xDistance: -200,
-      yDistance: 0,
-      gestureSourceType: 'touch',
-      speed: 800,
-    })
+    const y = Math.round(box.y + box.height / 2)
+    const from = Math.round(box.x + box.width * 0.8)
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y }] })
+    for (let step = 1; step <= 10; step += 1) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from - step * 20, y }] })
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
     await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
     // 밀고 나면 이전 버튼이 풀림
     await expect(
