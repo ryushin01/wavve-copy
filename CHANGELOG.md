@@ -6,13 +6,20 @@
 
 ### 추가
 
+- 디자인 시스템 문서(`docs/DESIGN_SYSTEM.md`)와 디자인 토큰(`src/index.css`의 CSS 변수, 디자인 B안).
+- 기본 화면 틀: 본문 바로가기, 머리글(서비스 이름), 첫 화면 무대(제목·안내 문구), 바닥글.
 - 버전별 계획과 MVP 항목(`docs/ROADMAP.md`), 파트별 WBS(`docs/wbs/`).
 - 기본 문서: 보안 정책(`SECURITY.md`), 아키텍처(`docs/ARCHITECTURE.md`).
 
 ### 변경
 
+- `index.html`의 언어를 `ko`로, 제목을 "wavve-copy — 영화 전문 OTT 데모"로 바꿈.
 - `README.md`를 서비스 소개·주요 기능·실행 명령·배포 주소·문서 링크로 새로 씀.
 - `docs/DEVELOPMENT.md`·`docs/DEPLOYMENT.md`를 실제 설정에 맞춤(아직 없는 도구는 "MVP에서 추가 예정", Pages와 관계없는 wrangler 명령 제거).
+
+### 제거
+
+- Vite 뼈대 화면과 그림(`src/App.css`, `src/assets/`, `public/icons.svg`).
 
 ## 0.1.0 - 2026-12-19
 
