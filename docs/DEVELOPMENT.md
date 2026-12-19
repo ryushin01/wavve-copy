@@ -40,6 +40,7 @@ wavve-copy를 로컬에서 설치·실행·검사하는 방법입니다. 코드 
 
 | 날짜 | 이슈 | 한 것 | 남은 것·주의할 점 |
 |---|---|---|---|
+| 2026-12-19 | #10 | 디자인 B안 토큰(`src/index.css` CSS 변수)·기본 화면 틀(`src/App.tsx`)·`docs/DESIGN_SYSTEM.md`, Vite 뼈대 파일 지움 | 새 색·간격 값을 짓지 말고 토큰을 씀. 메뉴·하단 탭·무대 버튼은 라우팅 스토리에서. Tailwind를 넣을 때 이 CSS 변수를 테마로 이어 씀 |
 | 2026-12-19 | #8 | 기본 문서 세트(README 새로 씀, SECURITY·ARCHITECTURE 추가, DEVELOPMENT·DEPLOYMENT의 실제와 다른 곳 고침) | 아직 없는 도구(Tailwind·TanStack Query·Vitest·Playwright)는 추가할 때 이 문서·ARCHITECTURE의 "MVP에서 추가 예정"을 지움 |
 | 2026-12-19 | #6 | ROADMAP(v0.2.0 MVP 9개 항목)·파트별 WBS, 범위 밖 소제목에 "범위 밖"을 넣어 MVP로 읽히지 않게 함 | MVP 첫 항목 `(작업) 개발 기반 마무리`부터. CI에 E2E 단계 추가는 보호 경로라 지시서에 적힌 경우에만 |
 | 2026-12-19 | 접수 | 저장소·뼈대·기본 문서 틀 | ROADMAP의 MVP부터 진행 |

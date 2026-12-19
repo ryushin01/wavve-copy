@@ -6,7 +6,7 @@ wavve-copy의 구조입니다. "지금 구조"는 0.1.0 저장소에 실제로 �
 
 | 영역 | 내용 |
 |---|---|
-| 화면 | React 19, Vite 8 뼈대(`src/main.tsx`·`src/App.tsx`) |
+| 화면 | React 19, Vite 8. 기본 화면 틀(`src/App.tsx`)과 디자인 토큰(`src/index.css`의 CSS 변수, [디자인 시스템](DESIGN_SYSTEM.md)) |
 | 언어 | TypeScript(`tsconfig.app.json`·`tsconfig.node.json`) |
 | 컴파일 | `@vitejs/plugin-react` + `babel-plugin-react-compiler`(React Compiler) |
 | 검사 | oxlint(`.oxlintrc.json`), 빌드 때 `tsc -b` 타입 검사 |
@@ -17,8 +17,8 @@ wavve-copy의 구조입니다. "지금 구조"는 0.1.0 저장소에 실제로 �
 ```
 src/
   main.tsx    # 진입점
-  App.tsx     # 뼈대 화면
-  assets/     # 뼈대 이미지
+  App.tsx     # 기본 화면 틀(본문 바로가기·머리글·본문·바닥글)
+  index.css   # 디자인 토큰(:root CSS 변수)과 틀 스타일
 public/       # 파비콘 등 그대로 복사되는 파일
 ```
 
