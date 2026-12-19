@@ -199,6 +199,93 @@ test.describe('홈 레퍼런스 맞춤 QA(1440)', () => {
   })
 })
 
+test.describe('홈 배너 화살표 대비 QA(1024)', () => {
+  // 1024px에서는 이웃 장면 그림 위에 면 없는 꺾쇠만 놓이므로 그림 밝기와 상관없이 3:1을 지키는지 잼
+  test.use({ viewport: { width: 1024, height: 768 } })
+  test.skip(({ isMobile }) => isMobile, '데스크톱 배치 시험')
+
+  // 꺾쇠 모양만 남기는 덮어쓰기: 배너 그림을 숨기고 검은 바탕에 그림자 없이 그림
+  const MASK_CSS =
+    '.hero img, .hero-peek, .hero-viewport, .hero-status { visibility: hidden !important }' +
+    ' .hero { background: #000 !important }' +
+    ' .hero-chevron { filter: none !important }' +
+    ' .hero-button:focus, .hero-button:focus-visible { outline: none !important }'
+
+  test('AC2 모든 장면에서 이전·다음 꺾쇠와 바로 옆 픽셀 대비가 3:1 이상(WCAG 1.4.11)', async ({ page }) => {
+    await page.goto('./')
+    await expect(page.getByRole('heading', { level: 2, name: '액션' })).toBeVisible()
+    // 마우스가 화살표 위에 머물러 생기는 꾸밈을 피하려고 장면은 쪽 넘김 대신 키보드 Enter로 넘김
+    const nextButton = page.getByRole('button', { name: '다음 작품' })
+    const failures: string[] = []
+    for (let i = 0; i < 4; i++) {
+      await page.evaluate('Promise.all(document.getAnimations().map((a) => a.finished))')
+      for (const name of ['이전 작품', '다음 작품']) {
+        const button = page.getByRole('button', { name })
+        const clip = await box(button)
+        // 실제 화면(그림자 포함)
+        const actual = await page.screenshot({ clip, animations: 'disabled', caret: 'hide' })
+        // 같은 자리에 꺾쇠 모양만(검은 바탕·그림자 없음)
+        const style = await page.addStyleTag({ content: MASK_CSS })
+        const mask = await page.screenshot({ clip, animations: 'disabled', caret: 'hide' })
+        await style.evaluate((el) => el.remove())
+        const result = await page.evaluate<{ min: number; under: number; total: number }>(`
+          (async () => {
+            const load = async (b64) => {
+              const image = new Image()
+              image.src = 'data:image/png;base64,' + b64
+              await image.decode()
+              const canvas = document.createElement('canvas')
+              canvas.width = image.width
+              canvas.height = image.height
+              const context = canvas.getContext('2d')
+              context.drawImage(image, 0, 0)
+              return { w: image.width, h: image.height, d: context.getImageData(0, 0, image.width, image.height).data }
+            }
+            const a = await load('${actual.toString('base64')}')
+            const m = await load('${mask.toString('base64')}')
+            const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }
+            const lum = (d, k) => 0.2126 * lin(d[k]) + 0.7152 * lin(d[k + 1]) + 0.0722 * lin(d[k + 2])
+            const fg = getComputedStyle(document.querySelector('.hero-chevron')).color.match(/\\d+(\\.\\d+)?/g).map(Number)
+            const lf = 0.2126 * lin(fg[0]) + 0.7152 * lin(fg[1]) + 0.0722 * lin(fg[2])
+            // 꺾쇠 속(가장자리 흐림 제외): 검은 바탕 위에서 밝기 0.5 넘는 픽셀
+            const core = new Uint8Array(m.w * m.h)
+            for (let p = 0; p < core.length; p++) core[p] = lum(m.d, p * 4) > 0.5 ? 1 : 0
+            // 꺾쇠 속에서 2px 떨어진 둘레 = 꺾쇠 바로 옆 색(1px은 선 가장자리 흐림이라 뺌)
+            let min = Infinity, under = 0, total = 0
+            for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+              const p = y * m.w + x
+              if (core[p]) continue
+              let dist = Infinity
+              for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+                const yy = y + dy, xx = x + dx
+                if (yy < 0 || xx < 0 || yy >= m.h || xx >= m.w || !core[yy * m.w + xx]) continue
+                dist = Math.min(dist, Math.max(Math.abs(dx), Math.abs(dy)))
+              }
+              if (dist !== 2) continue
+              const lb = lum(a.d, p * 4)
+              const ratio = (Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05)
+              total++
+              if (ratio < 3) under++
+              if (ratio < min) min = ratio
+            }
+            return { min, under, total }
+          })()
+        `)
+        expect(result.total, `${i + 1}번째 장면 ${name} 꺾쇠를 찾지 못함`).toBeGreaterThan(20)
+        if (result.min < 3) {
+          failures.push(
+            `${i + 1}번째 장면 ${name}: 최솟값 ${result.min.toFixed(2)}:1, 3:1 미만 ${result.under}/${result.total}px`,
+          )
+        }
+      }
+      await nextButton.focus()
+      await page.keyboard.press('Enter')
+      await expect(page.locator('.hero-status')).toContainText(`${((i + 1) % 4) + 1} / 4`)
+    }
+    expect(failures).toEqual([])
+  })
+})
+
 test('AC4 390 홈 axe 위반 없음', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./')
