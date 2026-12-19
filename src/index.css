@@ -465,6 +465,177 @@ a {
   margin-top: var(--space-6);
 }
 
+/* 홈 장르별 가로 줄(기획서 #14 6.2): 배너처럼 화면 폭 전체, 왼쪽은 배너 장면 왼쪽 끝과 맞춤(정8) */
+.genre-rows {
+  /* 배너 .hero의 --hero-peek과 같은 값·조건(1024px 이상 100px) */
+  --hero-peek: 0rem;
+  --row-inset: max(var(--layout-gutter), var(--hero-peek));
+  /* 포스터 폭·간격(정9): 레이아웃 치수라 토큰이 아니라 여기서만 씀 */
+  --card-width: 7.5rem;
+  --card-gap: var(--space-3);
+  display: grid;
+  gap: var(--space-8);
+  width: 100vw;
+  margin: var(--space-8) calc(50% - 50vw) 0;
+}
+
+@media (min-width: 64rem) {
+  .genre-rows {
+    --hero-peek: 6.25rem;
+    --card-width: 12rem;
+    --card-gap: var(--space-4);
+  }
+}
+
+.genre-row {
+  min-width: 0;
+}
+
+/* 줄 머리: 왼쪽 장르 이름, 오른쪽(화면 끝에서 --layout-gutter 안쪽) 화살표 */
+.genre-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  /* 버튼 높이만큼 잡아 읽는 중 빈 자리와 높이가 같음 */
+  min-height: 2.75rem;
+  margin-bottom: var(--space-3);
+  padding-inline: var(--row-inset) var(--layout-gutter);
+}
+
+.genre-row-title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.genre-row-controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2);
+}
+
+/* 화살표: 44×44px, 면 --color-surface 위 --color-text 아이콘 */
+.genre-row-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-xl);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.genre-row-button:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* 끝에 닿은 쪽: 흐리게만(색 토큰은 그대로), 초점은 유지(정5) */
+.genre-row-button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.genre-row-button[aria-disabled='true']:hover {
+  border-color: var(--color-border);
+}
+
+/* 포스터 목록: 한 줄 가로 스크롤, 오른쪽은 화면 끝까지 이어져 마지막 포스터가 잘려 보임 */
+.genre-row-list {
+  display: flex;
+  gap: var(--card-gap);
+  margin: 0;
+  /* 위아래 안쪽 여백: 초점 외곽선이 잘리지 않게 */
+  padding: var(--space-1) var(--layout-gutter) var(--space-1) var(--row-inset);
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding-inline: var(--row-inset) var(--layout-gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.genre-row-list::-webkit-scrollbar {
+  display: none;
+}
+
+.genre-row-list > li {
+  flex: 0 0 var(--card-width);
+  scroll-snap-align: start;
+}
+
+/* 포스터 링크: 밑줄 없음, 초점 외곽선은 그림 둘레에(정6) */
+.genre-card {
+  display: block;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.genre-card:focus-visible {
+  outline: none;
+}
+
+.genre-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.genre-card:focus-visible .genre-card-image {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+/* 마우스를 올리면 그림이 살짝 밝아짐: 동작 줄이기 설정이 없을 때만 전환 효과 */
+.genre-card:hover .genre-card-image {
+  filter: brightness(1.15);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .genre-card-image {
+    transition: filter 150ms ease-out;
+  }
+}
+
+/* 제목 한 줄, 넘치면 줄임표 */
+.genre-card-title {
+  display: block;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 읽는 중 빈 자리(장식): 포스터·제목 크기의 --color-surface 면. 스크롤 영역이 되지 않게 넘치는 것은 자름 */
+.genre-rows[aria-hidden='true'] .genre-row-list {
+  overflow: hidden;
+}
+
+.genre-row-title-placeholder {
+  width: 5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.genre-row-list > .genre-card-placeholder {
+  flex: 0 0 var(--card-width);
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
 .site-footer {
   padding-block: var(--space-8);
   border-top: 1px solid var(--color-border);
