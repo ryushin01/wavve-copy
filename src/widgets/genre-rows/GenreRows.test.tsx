@@ -63,6 +63,36 @@ describe('장르별 가로 줄(AC1)', () => {
     ).toBeInTheDocument()
   })
 
+  it('줄 제목 옆에 편수가 보조 글자로 보인다(정7)', () => {
+    render(<GenreRows movies={MOVIES} />)
+
+    const drama = screen.getByRole('region', { name: '드라마' })
+    expect(within(drama).getByText('2편')).toBeInTheDocument()
+  })
+
+  it('"더보기"를 누르면 줄이 펼쳐져 "접기"가 되고 화살표가 숨고, 다시 누르면 돌아온다(정13)', async () => {
+    const user = userEvent.setup()
+    render(<GenreRows movies={MOVIES} />)
+
+    const drama = screen.getByRole('region', { name: '드라마' })
+    const more = within(drama).getByRole('button', { name: '드라마 더보기' })
+    expect(more).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(more)
+    expect(more).toHaveAccessibleName('드라마 접기')
+    expect(more).toHaveAttribute('aria-expanded', 'true')
+    expect(
+      within(drama).queryByRole('button', { name: '드라마 다음 영화' }),
+    ).not.toBeInTheDocument()
+
+    await user.click(more)
+    expect(more).toHaveAccessibleName('드라마 더보기')
+    expect(more).toHaveAttribute('aria-expanded', 'false')
+    expect(
+      within(drama).getByRole('button', { name: '드라마 다음 영화' }),
+    ).toBeInTheDocument()
+  })
+
   it('넘칠 것이 없으면 이전·다음 버튼이 aria-disabled이고 눌러도 오류가 없다', async () => {
     render(<GenreRows movies={MOVIES} />)
 

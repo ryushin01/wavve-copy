@@ -47,11 +47,15 @@ test.describe('QA 홈 장르별 가로 줄', () => {
     await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
     // 밀고 나면 이전 버튼이 풀림
     await expect(
-      dramaRow(page).getByRole('button', { name: '드라마 이전 영화' }),
+      // 마우스 없는 기기는 화살표를 숨기므로(정4) 숨은 버튼까지 찾음
+      dramaRow(page).getByRole('button', { name: '드라마 이전 영화', includeHidden: true }),
     ).toHaveAttribute('aria-disabled', 'false')
   })
 
-  test('360px 폭에서 페이지 가로 스크롤이 없고 화살표가 44px이다(AC1)', async ({ page }) => {
+  test('360px 폭에서 페이지 가로 스크롤이 없고 화살표가 44px이다(AC1)', async ({
+    page,
+    isMobile,
+  }) => {
     await page.setViewportSize({ width: 360, height: 780 })
     await page.goto('/')
     await expect(dramaRow(page)).toBeVisible()
@@ -61,11 +65,14 @@ test.describe('QA 홈 장르별 가로 줄', () => {
       return root.scrollWidth - root.clientWidth
     })
     expect(overflow).toBeLessThanOrEqual(0)
-    const next = await dramaRow(page)
-      .getByRole('button', { name: '드라마 다음 영화' })
-      .boundingBox()
-    expect(Math.round(next?.width ?? 0)).toBeGreaterThanOrEqual(44)
-    expect(Math.round(next?.height ?? 0)).toBeGreaterThanOrEqual(44)
+    // 화살표는 마우스 있는 기기에서만 보임(정4). 마우스 없는 기기는 밀어서 넘김
+    if (!isMobile) {
+      const next = await dramaRow(page)
+        .getByRole('button', { name: '드라마 다음 영화' })
+        .boundingBox()
+      expect(Math.round(next?.width ?? 0)).toBeGreaterThanOrEqual(44)
+      expect(Math.round(next?.height ?? 0)).toBeGreaterThanOrEqual(44)
+    }
     // 첫 포스터가 화면 안에서 시작함(왼쪽 여백 안)
     const first = await dramaRow(page).getByRole('listitem').first().boundingBox()
     expect(first?.x ?? -1).toBeGreaterThanOrEqual(0)

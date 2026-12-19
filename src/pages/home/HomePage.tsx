@@ -19,6 +19,7 @@ export function HomePage() {
     message =
       data.length === 0 ? '보여 드릴 영화가 없습니다.' : `영화 ${data.length}편을 준비했습니다.`
 
+  const hasMovies = !isPending && !isError && data.length > 0
   const featured = data?.filter((movie) => movie.featured).slice(0, MAX_FEATURED) ?? []
 
   return (
@@ -35,11 +36,8 @@ export function HomePage() {
         {message}
       </p>
       {/* 읽는 중엔 빈 줄 자리, 오류·0편이면 줄을 그리지 않음(기획서 #14 6.3) */}
-      {isPending ? (
-        <GenreRowsPlaceholder />
-      ) : data && data.length > 0 ? (
-        <GenreRows movies={data} />
-      ) : null}
+      {isPending ? <GenreRowsPlaceholder /> : null}
+      {hasMovies ? <GenreRows movies={data} /> : null}
     </>
   )
 }
