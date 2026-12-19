@@ -199,9 +199,11 @@ test.describe('홈 레퍼런스 맞춤 QA(1440)', () => {
   })
 })
 
-test.describe('홈 배너 화살표 대비 QA(1024)', () => {
-  // 1024px에서는 이웃 장면 그림 위에 면 없는 꺾쇠만 놓이므로 그림 밝기와 상관없이 3:1을 지키는지 잼
-  test.use({ viewport: { width: 1024, height: 768 } })
+// 1024px 이상에서는 이웃 장면 그림 위에 면 없는 꺾쇠만 놓이므로 그림 밝기와 상관없이 3:1을 지키는지 잼
+// 1440은 레퍼런스 기준 폭이라 꺾쇠 아래 이웃 장면 그림이 1024와 달라 함께 잼
+for (const width of [1024, 1440]) {
+test.describe(`홈 배너 화살표 대비 QA(${width})`, () => {
+  test.use({ viewport: { width, height: 768 } })
   test.skip(({ isMobile }) => isMobile, '데스크톱 배치 시험')
 
   // 꺾쇠 모양만 남기는 덮어쓰기: 배너 그림을 숨기고 검은 바탕에 그림자 없이 그림
@@ -285,6 +287,7 @@ test.describe('홈 배너 화살표 대비 QA(1024)', () => {
     expect(failures).toEqual([])
   })
 })
+}
 
 test('AC4 390 홈 axe 위반 없음', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
