@@ -17,6 +17,7 @@
 - 기본 문서: 보안 정책(`SECURITY.md`), 아키텍처(`docs/ARCHITECTURE.md`).
 - 디자인 기준 기획서(`docs/specs/10-design-foundation.md`): 토큰·기본 화면 틀의 화면별 설명, 수용 기준 AC1~AC5, 작업 지시서.
 - 목 영화 데이터와 화면 틀 기획서(`docs/specs/12-mock-data-and-shell.md`): 데이터 필드·주소·화면별 설명, 수용 기준 AC1~AC4, 작업 지시서.
+- 홈 슬라이드 배너 기획서(`docs/specs/13-home-hero-banner.md`): 자동 넘김 6초·멈춤 버튼·동작 줄이기 규칙, 화면별 설명, 수용 기준 AC1~AC4, 작업 지시서.
 
 ### 변경
 
