@@ -132,6 +132,67 @@ test.describe('홈 레퍼런스 맞춤 QA(1440)', () => {
     expect(between).toBe(0)
   })
 
+  test('AC2 화면 끝으로 옮긴 화살표도 키보드로 장면을 넘기고 초점 외곽선이 보임', async ({ page }) => {
+    const next = page.getByRole('button', { name: '다음 작품' })
+    await next.focus()
+    // 초점 외곽선이 꺼지지 않음(WCAG 2.4.7)
+    expect(await css(next, 'outline-style')).not.toBe('none')
+    // 누르는 자리 44px 이상(WCAG 2.5.8)
+    const b = await box(next)
+    expect(b.width).toBeGreaterThanOrEqual(44)
+    expect(b.height).toBeGreaterThanOrEqual(44)
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.hero-status')).toContainText('2 / 4')
+    await page.getByRole('button', { name: '이전 작품' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.hero-status')).toContainText('1 / 4')
+  })
+
+  test('AC2 덮개를 30%로 낮춰도 모든 장면에서 제목 뒤 배경과 제목 글자 대비가 4.5:1 이상', async ({ page }) => {
+    // 덮개(.hero-caption 배경)를 낮춘 디자인 QA 되돌림 변경이 글자 대비를 깨지 않는지 장면마다 확인
+    for (let i = 0; i < 4; i++) {
+      await page.evaluate('Promise.all(document.getAnimations().map((a) => a.finished))')
+      const title = page.locator('.hero-title')
+      const t = await box(title)
+      // 제목 상자는 블록이라 폭이 넓으므로 글자 실제 끝 x를 Range로 잼
+      const textRight = await title.evaluate((el) => {
+        const range = el.ownerDocument.createRange()
+        range.selectNodeContents(el)
+        return range.getBoundingClientRect().right
+      })
+      // 제목 글자 바로 오른쪽(글자 없는 같은 높이) 배경을 찍음
+      const shot = await page.screenshot({
+        clip: { x: textRight + 8, y: t.y, width: 160, height: t.height },
+      })
+      const ratio = await page.evaluate<number>(`
+        (async () => {
+          const image = new Image()
+          image.src = 'data:image/png;base64,${shot.toString('base64')}'
+          await image.decode()
+          const canvas = document.createElement('canvas')
+          canvas.width = image.width
+          canvas.height = image.height
+          const context = canvas.getContext('2d')
+          context.drawImage(image, 0, 0)
+          const d = context.getImageData(0, 0, image.width, image.height).data
+          const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }
+          // 가장 밝은 픽셀 기준(가장 나쁜 경우)
+          let worst = 0
+          for (let i = 0; i < d.length; i += 4) {
+            const l = 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2])
+            if (l > worst) worst = l
+          }
+          const fg = getComputedStyle(document.querySelector('.hero-title')).color.match(/\\d+(\\.\\d+)?/g).map(Number)
+          const lf = 0.2126 * lin(fg[0]) + 0.7152 * lin(fg[1]) + 0.0722 * lin(fg[2])
+          return (Math.max(lf, worst) + 0.05) / (Math.min(lf, worst) + 0.05)
+        })()
+      `)
+      expect(ratio, `${i + 1}번째 장면`).toBeGreaterThanOrEqual(4.5)
+      await page.getByRole('button', { name: '다음 작품' }).click()
+      await expect(page.locator('.hero-status')).toContainText(`${((i + 1) % 4) + 1} / 4`)
+    }
+  })
+
   test('AC4 1440 홈 axe 위반 없음', async ({ page }) => {
     const result = await new AxeBuilder({ page }).analyze()
     expect(result.violations).toEqual([])
