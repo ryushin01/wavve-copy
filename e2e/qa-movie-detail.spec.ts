@@ -80,6 +80,49 @@ test.describe('QA 영화 상세 화면', () => {
     expect(overflow).toBeLessThanOrEqual(0)
   })
 
+  test('정보 줄의 연도·관람 등급·상영 시간이 목 데이터와 글자 그대로 같다(AC1)', async ({
+    page,
+  }) => {
+    // 등급·상영 시간 표기는 기획서 정5 규칙으로 시험에서 따로 계산(구현 함수를 쓰지 않음)
+    const ratingText: Record<string, string> = {
+      all: '전체 관람가',
+      '12': '12세 이상 관람가',
+      '15': '15세 이상 관람가',
+      '19': '청소년 관람불가',
+    }
+    const runtimeText = (m: number) =>
+      m < 60 ? `${m}분` : m % 60 === 0 ? `${m / 60}시간` : `${Math.floor(m / 60)}시간 ${m % 60}분`
+    for (const movie of movies) {
+      await page.goto(`/movie/${movie.id}`)
+      const expected = `${movie.year} · ${ratingText[movie.rating]} · ${runtimeText(movie.runtime)} · ${movie.genres.join(', ')}`
+      await expect(page.getByRole('region', { name: movie.title }).getByText(expected, { exact: true })).toBeVisible()
+    }
+  })
+
+  test('1024 경계 폭에서 그라데이션은 그림 위, 재생 링크는 그라데이션 위에 있다(AC1·AC2)', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, '데스크톱 배치 검사')
+    await page.setViewportSize({ width: 1024, height: 768 })
+    await page.goto('/movie/night-harbor')
+    const box = await page.locator('section.movie-hero').boundingBox()
+    if (!box) throw new Error('배경 영역을 찾지 못함')
+    // 오른쪽 아래 모서리: 그라데이션(section의 ::before)이 맨 위여야 함
+    const cornerTag = await page.evaluate<string>(
+      `document.elementFromPoint(${box.x + box.width - 10}, ${box.y + box.height - 10})?.tagName ?? ''`,
+    )
+    expect(cornerTag).toBe('SECTION')
+    // 재생 링크 가운데를 찍으면 링크(또는 그 안 글자)가 잡혀야 누를 수 있음
+    const play = page.getByRole('link', { name: '재생' })
+    const pb = await play.boundingBox()
+    if (!pb) throw new Error('재생 링크를 찾지 못함')
+    const hitIsPlay = await page.evaluate<boolean>(
+      `!!document.elementFromPoint(${pb.x + pb.width / 2}, ${pb.y + pb.height / 2})?.closest('a.movie-play')`,
+    )
+    expect(hitIsPlay).toBe(true)
+  })
+
   test('없는 영화 주소에서 배경 영역·재생 링크 없이 안내와 홈 링크만 보인다(AC3)', async ({
     page,
   }) => {
