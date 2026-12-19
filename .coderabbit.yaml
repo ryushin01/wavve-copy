@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit PR 리뷰 설정(코드 제로 접수 스크립트가 만듦). 리뷰는 기다리지 않고 CI가 통과하면 병합합니다.
+language: ko-KR
+reviews:
+  profile: chill
+  auto_review:
+    drafts: false

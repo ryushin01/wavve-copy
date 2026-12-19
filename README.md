@@ -1,35 +1,18 @@
-# React + TypeScript + Vite
+# wavve-copy
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+서비스 소개는 온보딩 3/3(기본 문서)에서 채웁니다.
 
-Currently, two official plugins are available:
+## 실행
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| 목적 | 명령 |
+|---|---|
+| 설치 | `pnpm install` |
+| 개발 서버 | `pnpm run dev` |
+| 검사(lint) | `pnpm run lint` |
+| 빌드 | `pnpm run build` |
+| 검사 전체(CI와 같음) | `pnpm run lint && pnpm run build` |
+| 빌드 미리 보기 | `pnpm run preview` |
 
-## React Compiler
+## 문서
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- [개발 가이드](docs/DEVELOPMENT.md) · [배포 가이드](docs/DEPLOYMENT.md) · [변경 기록](CHANGELOG.md) · [에이전트 규칙](AGENTS.md)
