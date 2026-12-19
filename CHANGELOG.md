@@ -10,6 +10,7 @@
 - 기본 화면 틀: 본문 바로가기, 머리글(서비스 이름), 첫 화면 무대(제목·안내 문구), 바닥글.
 - 버전별 계획과 MVP 항목(`docs/ROADMAP.md`), 파트별 WBS(`docs/wbs/`).
 - 기본 문서: 보안 정책(`SECURITY.md`), 아키텍처(`docs/ARCHITECTURE.md`).
+- 디자인 기준 기획서(`docs/specs/10-design-foundation.md`): 토큰·기본 화면 틀의 화면별 설명, 수용 기준 AC1~AC5, 작업 지시서.
 
 ### 변경
 
