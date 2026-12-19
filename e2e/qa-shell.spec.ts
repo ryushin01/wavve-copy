@@ -36,7 +36,9 @@ test('일곱 화면의 탭 제목이 기획서 표와 같고 서로 모두 다�
   const seen: string[] = []
   for (const { path, heading, title } of screens) {
     await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+    // 홈 h1은 화면에서 숨김(낭독기용, 이슈 #13 정8)이라 문서에 있는지만 봄
+    const h1 = page.getByRole('heading', { level: 1, name: heading })
+    await (path === '/' ? expect(h1).toBeAttached() : expect(h1).toBeVisible())
     await expect(page).toHaveTitle(title)
     seen.push(await page.title())
   }
@@ -46,7 +48,9 @@ test('일곱 화면의 탭 제목이 기획서 표와 같고 서로 모두 다�
 for (const { path, heading } of screens) {
   test(`${path} 머리글의 로고·홈·검색·찜 링크가 맞는 주소를 가리킨다`, async ({ page }) => {
     await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+    // 홈 h1은 화면에서 숨김(낭독기용, 이슈 #13 정8)이라 문서에 있는지만 봄
+    const h1 = page.getByRole('heading', { level: 1, name: heading })
+    await (path === '/' ? expect(h1).toBeAttached() : expect(h1).toBeVisible())
 
     const banner = page.getByRole('banner')
     await expect(banner.getByRole('link', { name: 'wavve-copy' })).toHaveAttribute('href', '/')
@@ -66,7 +70,7 @@ for (const { path, heading } of screens) {
 for (const path of ['/', '/watch/night-harbor', '/wishlist', '/no/such/page']) {
   test(`${path} axe 검사(WCAG 2.2 AA) 위반이 없다`, async ({ page }) => {
     await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeAttached()
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze()
