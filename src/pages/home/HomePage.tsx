@@ -32,7 +32,8 @@ export function HomePage() {
       ) : featured.length > 0 ? (
         <HeroBanner movies={featured} />
       ) : null}
-      <p className="page-lead home-status" role="status">
+      {/* 완료 안내는 낭독기에만(레퍼런스처럼 배너와 첫 줄 사이에 글자 없음, #32 정11). 읽는 중·오류·0편은 보임 */}
+      <p className={hasMovies ? 'page-lead home-status sr-only' : 'page-lead home-status'} role="status">
         {message}
       </p>
       {/* 읽는 중엔 빈 줄 자리, 오류·0편이면 줄을 그리지 않음(기획서 #14 6.3) */}

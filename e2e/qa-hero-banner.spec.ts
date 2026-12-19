@@ -202,7 +202,8 @@ test.describe('QA 홈 슬라이드 배너(터치)', () => {
     await page.goto('/')
     await banner(page).getByRole('button', { name: '다음 작품' }).tap()
     await expect(slide(page)).toHaveAccessibleName('2 / 4')
-    await page.getByText(/영화 \d+편을 준비했습니다/).tap()
+    // 완료 안내는 화면에서 숨겨져(#32 정11) 배너 밖의 첫 줄 제목을 누름
+    await page.getByRole('heading', { level: 2, name: '액션' }).tap()
     await page.clock.runFor(6000)
     await expect(slide(page)).toHaveAccessibleName('3 / 4')
   })
