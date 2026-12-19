@@ -465,6 +465,250 @@ a {
   margin-top: var(--space-6);
 }
 
+/* 홈 장르별 가로 줄(기획서 #14 6.2): 본문 폭 안(1440에서 x 100·폭 1240, 정8). 화면 전체 폭으로 넓히지 않음 */
+.genre-rows {
+  /* 배너 .hero의 --hero-peek과 같은 값·조건(1024px 이상 100px) */
+  --hero-peek: 0rem;
+  --row-inset: max(var(--layout-gutter), var(--hero-peek));
+  /* 가로형 16:9 카드 폭·간격(정9): 레이아웃 치수라 토큰이 아니라 여기서만 씀 */
+  --card-width: 8.5rem;
+  --card-gap: var(--space-3);
+  display: grid;
+  gap: var(--space-8);
+  /* .container(최대 1152px)는 레퍼런스 폭보다 좁아 배너처럼 화면 폭으로 꺼낸 뒤 좌우 같은 안쪽 여백을 줌 */
+  width: 100vw;
+  margin: var(--space-8) calc(50% - 50vw) 0;
+  padding-inline: var(--row-inset);
+}
+
+@media (min-width: 64rem) {
+  .genre-rows {
+    --hero-peek: 6.25rem;
+    --card-width: 11rem;
+    --card-gap: var(--space-4);
+  }
+}
+
+.genre-row {
+  min-width: 0;
+}
+
+/* 줄 머리: 왼쪽 장르 이름 + 편수, 오른쪽 끝 "더보기"(정7·정13) */
+.genre-row-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.genre-row-title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.genre-row-count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* 글자 버튼: 조작 크기 24px 이상을 위아래 안쪽 여백으로 채움 */
+.genre-row-more {
+  margin-left: auto;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.genre-row-more:hover {
+  color: var(--color-text);
+}
+
+/* 화살표를 목록 양옆에 겹치기 위한 틀(정4) */
+.genre-row-body {
+  position: relative;
+}
+
+/* 화살표: 44×44px, 그림 높이의 세로 가운데. 줄에 마우스·초점이 있을 때만 보임(투명해도 초점·클릭은 됨) */
+.genre-row-arrow {
+  position: absolute;
+  top: calc(var(--space-1) + var(--card-width) * 9 / 32);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-xl);
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.genre-row-arrow-prev {
+  left: var(--space-2);
+}
+
+.genre-row-arrow-next {
+  right: var(--space-2);
+}
+
+/* hidden 속성(펼친 동안)이 display: inline-flex에 묻히지 않게 */
+.genre-row-arrow[hidden] {
+  display: none;
+}
+
+.genre-row:hover .genre-row-arrow,
+.genre-row:focus-within .genre-row-arrow {
+  opacity: 1;
+}
+
+.genre-row-arrow:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* 끝에 닿은 쪽: 마우스를 올려도 숨기고, 그 버튼에 초점이 오면 흐리게만(색 토큰은 그대로, 정5) */
+.genre-row:hover .genre-row-arrow[aria-disabled='true'],
+.genre-row:focus-within .genre-row-arrow[aria-disabled='true'] {
+  opacity: 0;
+  cursor: default;
+}
+
+/* 안 보이는 끝 버튼이 그 아래 카드 클릭을 가로채지 않게(키보드로는 그대로 초점이 감) */
+.genre-row-arrow[aria-disabled='true'] {
+  pointer-events: none;
+}
+
+.genre-row .genre-row-arrow[aria-disabled='true']:focus-visible {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .genre-row-arrow {
+    transition: opacity 150ms ease-out;
+  }
+}
+
+/* 마우스 없는 기기는 밀어서 넘기므로 화살표를 숨김 */
+@media (hover: none) {
+  .genre-row-arrow {
+    display: none;
+  }
+}
+
+/* 카드 목록: 한 줄 가로 스크롤, 줄 상자 오른쪽 끝에서 마지막 카드가 잘림 */
+.genre-row-list {
+  display: flex;
+  gap: var(--card-gap);
+  margin: 0;
+  /* 위아래 안쪽 여백: 초점 외곽선이 잘리지 않게 */
+  padding: var(--space-1) 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.genre-row-list::-webkit-scrollbar {
+  display: none;
+}
+
+.genre-row-list > li {
+  flex: 0 0 var(--card-width);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* 펼침(정13): 여러 줄 격자, 가로 스크롤 없음 */
+.genre-row-list.is-expanded {
+  flex-wrap: wrap;
+  row-gap: var(--space-4);
+  overflow: visible;
+}
+
+/* 카드 링크: 밑줄 없음, 초점 외곽선은 그림 둘레에(정6) */
+.genre-card {
+  display: block;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.genre-card:focus-visible {
+  outline: none;
+}
+
+.genre-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  /* 목 키 아트(2:3)의 가운데를 잘라 씀 */
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.genre-card:focus-visible .genre-card-image {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+/* 마우스를 올리면 그림이 살짝 밝아지고 제목이 본문 글자색으로 */
+.genre-card:hover {
+  color: var(--color-text);
+}
+
+.genre-card:hover .genre-card-image {
+  filter: brightness(1.15);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .genre-card-image {
+    transition: filter 150ms ease-out;
+  }
+}
+
+/* 제목 한 줄, 넘치면 줄임표 */
+.genre-card-title {
+  display: block;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 읽는 중 빈 자리(장식): 제목·카드 크기의 --color-surface 면. 스크롤 영역이 되지 않게 넘치는 것은 자름 */
+.genre-rows[aria-hidden='true'] .genre-row-list {
+  overflow: hidden;
+}
+
+.genre-row-title-placeholder {
+  width: 5rem;
+  height: 1.375rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.genre-row-list > .genre-card-placeholder {
+  flex: 0 0 var(--card-width);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
 .site-footer {
   padding-block: var(--space-8);
   border-top: 1px solid var(--color-border);

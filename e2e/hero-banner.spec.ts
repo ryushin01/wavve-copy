@@ -41,7 +41,9 @@ test.describe('홈 슬라이드 배너', () => {
 
   test('배너를 누르면 그 영화의 상세 화면으로 간다(AC2)', async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('link', { name: '밤의 항구' }).click()
+    await page
+      .getByRole('region', { name: '추천 영화' })
+      .getByRole('link', { name: '밤의 항구' }).click()
 
     await expect(page).toHaveURL(/\/movie\/night-harbor$/)
     await expect(page.getByRole('heading', { level: 1, name: '밤의 항구' })).toBeVisible()
@@ -49,7 +51,9 @@ test.describe('홈 슬라이드 배너', () => {
 
   test('링크에 초점을 두고 Enter를 눌러도 상세로 간다(AC2)', async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('link', { name: '밤의 항구' }).focus()
+    await page
+      .getByRole('region', { name: '추천 영화' })
+      .getByRole('link', { name: '밤의 항구' }).focus()
     await page.keyboard.press('Enter')
 
     await expect(page).toHaveURL(/\/movie\/night-harbor$/)

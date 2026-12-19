@@ -22,8 +22,9 @@ src/
   main.tsx    # 진입점(TanStack Query 클라이언트)
   App.tsx     # 화면 틀(본문 바로가기·머리글 메뉴·본문·바닥글), app 레이어로 봄
   app/        # 주소 표(routes.ts)
-  pages/      # home·movie·watch·search·wishlist·not-found 화면(홈은 배너, 나머지는 자리만)
+  pages/      # home·movie·watch·search·wishlist·not-found 화면(홈은 배너·장르 줄, 나머지는 자리만)
   widgets/hero-banner/ # 홈 슬라이드 배너(자동 넘김 6초·멈춤·동작 줄이기 존중)
+  widgets/genre-rows/  # 홈 장르별 가로 줄(포스터 링크·이전·다음 버튼, 가로 스크롤)
   entities/movie/ # 영화 Zod 스키마·조회 함수·Query 훅·목 데이터(data/movies.json)
   shared/router/  # History API 라우터(Link·usePathname·useDocumentTitle)
   index.css   # Tailwind 불러오기, 디자인 토큰(:root CSS 변수)과 틀 스타일
