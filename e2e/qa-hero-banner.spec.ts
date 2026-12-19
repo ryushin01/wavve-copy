@@ -150,6 +150,8 @@ test.describe('QA 홈 슬라이드 배너', () => {
   test('768px 이상에서는 배너 제목이 모바일보다 큰 무대 제목 크기다(디자인 기준)', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 })
     await page.goto('/')
+    // 목 데이터를 받아 배너가 그려진 뒤에 읽어야 querySelector가 null이 아님
+    await expect(page.locator('.hero-title')).toBeVisible()
     const mobile = await page.evaluate('getComputedStyle(document.querySelector(".hero-title")).fontSize')
     await page.setViewportSize({ width: 1440, height: 900 })
     const desktop = await page.evaluate('getComputedStyle(document.querySelector(".hero-title")).fontSize')
